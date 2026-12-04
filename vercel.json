@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/Lvl-Dashboard",
+      "destination": "/index.html"
+    }
+  ]
+}

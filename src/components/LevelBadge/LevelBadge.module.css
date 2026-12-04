@@ -1,0 +1,38 @@
+.badge { display:inline-block; position:relative; max-width:100%; flex-shrink:0; line-height:0; vertical-align:middle; filter:drop-shadow(0 5px 5px #0009); }
+.badge svg { display:block; width:100%; height:auto; overflow:visible; }
+.current { filter:drop-shadow(0 0 12px color-mix(in srgb,var(--badge-color) 40%,transparent)) drop-shadow(0 5px 5px #0009); }
+.locked { filter:saturate(.35) brightness(.82) drop-shadow(0 4px 4px #0009); }
+.next { filter:drop-shadow(0 0 5px color-mix(in srgb,var(--badge-color) 35%,transparent)); }
+
+/* Phase 10.2 — rank-specific living emblems */
+.badge{isolation:isolate;--orbit-speed:8s;--shine-speed:5s;--spark-color:var(--badge-color);}
+.badge svg{position:relative;z-index:1;}
+.energy{position:absolute;inset:3%;pointer-events:none;z-index:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--badge-color) 25%,transparent),transparent 70%);}
+.energy::before,.energy::after{content:"";position:absolute;inset:2%;border-radius:50%;border:1px solid color-mix(in srgb,var(--badge-color) 45%,transparent);}
+.energy::before{border:2px dashed var(--badge-color);opacity:.75;animation:rankOrbit var(--orbit-speed) linear infinite;}
+.energy::after{inset:9%;border:2px solid transparent;border-top-color:var(--spark-color);border-bottom-color:var(--badge-color);animation:rankOrbit 5s linear infinite reverse;}
+.energy i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--spark-color);box-shadow:0 0 8px var(--spark-color);animation:rankSpark 2.6s ease-in-out infinite;}
+.energy i:nth-child(1){left:9%;top:24%;}.energy i:nth-child(2){right:8%;top:32%;animation-delay:-.7s;}.energy i:nth-child(3){left:22%;bottom:9%;animation-delay:-1.4s;}.energy i:nth-child(4){right:18%;bottom:13%;animation-delay:-2s;}
+.sweep{animation:rankSweep var(--shine-speed) ease-in-out infinite;}
+.current svg{animation:rankFloat 3.6s ease-in-out infinite;}
+.completed .energy{opacity:.55;}.completed .energy::after,.completed .energy i{display:none;}
+.next .energy{opacity:.45;}.next .energy::before,.next .energy::after,.next .energy i,.next .sweep{animation:none;}.next .sweep{opacity:0;}
+.locked .energy{display:none;}.locked .sweep{animation:none;opacity:0;}
+.badge[data-rank="1"]{--orbit-speed:12s;--shine-speed:7s;--spark-color:#ffc49b;}
+.badge[data-rank="2"]{--orbit-speed:10s;--shine-speed:4s;--spark-color:#e9f4ff;}
+.badge[data-rank="3"]{--orbit-speed:8s;--spark-color:#a5ffcf;}
+.badge[data-rank="4"]{--orbit-speed:6s;--spark-color:#a4dcff;}
+.badge[data-rank="5"]{--orbit-speed:7s;--spark-color:#fff0a1;}
+.badge[data-rank="6"]{--orbit-speed:9s;--spark-color:#e5b4ff;}
+.badge[data-rank="7"]{--orbit-speed:5s;--spark-color:#c9c5ff;}
+.badge[data-rank="8"]{--orbit-speed:4s;--spark-color:#fff0b3;}
+.badge[data-rank="8"] .energy::after{border-top-color:#c6a5ff;border-bottom-color:#a5ffe6;}
+@keyframes rankOrbit{to{transform:rotate(360deg)}}
+@keyframes rankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rankSpark{0%,100%{opacity:.2;transform:translateY(2px) scale(.65)}50%{opacity:1;transform:translateY(-4px) scale(1.2)}}
+@keyframes rankSweep{0%,18%{transform:translateX(0)}55%,100%{transform:translateX(280px)}}
+@media(max-width:480px){.completed .energy::before,.completed .sweep{animation:none;}.completed .sweep{opacity:0;}}
+@media(prefers-reduced-motion:reduce){.badge svg,.badge .energy::before,.badge .energy::after,.badge .energy i,.badge .sweep{animation:none!important;}.badge .sweep{opacity:0;}}
+
+/* Phase 10.8: reduce continuous decorative rendering. */
+ .completed .energy::before,.completed .sweep{animation:none}.completed .sweep{opacity:0}

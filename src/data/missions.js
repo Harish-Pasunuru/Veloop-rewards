@@ -1,0 +1,1 @@
+export const MISSIONS=[{id:'checkin',title:'Daily check-in',description:'Visit your dashboard',xp:10},{id:'first',title:'First challenge',description:'Complete one game today',xp:20},{id:'score',title:'Score master',description:'Reach 80 points in a game',xp:25},{id:'levels',title:'Explore levels',description:'Open the level journey',xp:10}];

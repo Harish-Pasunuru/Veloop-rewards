@@ -1,0 +1,220 @@
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.88);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 95vh;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at top, #59421e, transparent 50%),
+    #1c202d;
+  border: 1px solid #a57b30;
+  border-radius: 24px;
+  padding: 30px 22px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 60px #e9b64b22;
+  animation: reveal 0.45s ease-out;
+}
+
+.sparkle {
+  color: #e9b64b;
+  margin-bottom: 10px;
+}
+
+.modal h2 {
+  font-size: 32px;
+  font-weight: 900;
+  color: #f5c65a;
+}
+
+.modal p {
+  color: #bfc1cc;
+}
+
+.levelBadge {
+  width: 150px;
+  height: 165px;
+  margin: 28px auto 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffe18b;
+  background: #392a15;
+  border: 4px solid #e9b64b;
+  clip-path: polygon(
+    50% 0%, 95% 25%, 95% 75%,
+    50% 100%, 5% 75%, 5% 25%
+  );
+  animation: badgePop 0.65s ease-out;
+}
+
+.levelBadge span {
+  font-size: 13px;
+}
+
+.levelBadge strong {
+  font-size: 45px;
+  line-height: 1;
+}
+
+.modal h3 {
+  color: #f5c65a;
+  font-size: 23px;
+}
+
+.rewardBox {
+  background: #151925;
+  border: 1px solid #68532e;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.rewardBox svg,
+.rewardBox strong {
+  color: #f5c65a;
+}
+
+.rewardBox strong {
+  font-size: 25px;
+}
+
+.rewardBox small {
+  color: #a4aabd;
+}
+
+.message {
+  font-size: 13px;
+}
+
+.button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #211b0c;
+  background: linear-gradient(#ffe08a, #bd801b);
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .levelBadge {
+    animation: none;
+  }
+}
+
+.modal {
+  max-height: min(760px, calc(100dvh - 32px));
+  overflow-y: auto;
+  padding: 20px 22px;
+  scrollbar-width: thin;
+}
+
+.levelBadge {
+  width: 125px;
+  height: 138px;
+  margin: 14px auto 10px;
+}
+
+.levelBadge strong {
+  font-size: 38px;
+}
+
+.rewardBox {
+  padding: 14px;
+  margin: 12px 0;
+  gap: 6px;
+}
+
+.modal h2 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin: 4px 0;
+}
+
+.message {
+  margin: 8px 0;
+}
+
+@media (max-height: 700px) {
+  .modal {
+    padding: 14px;
+  }
+
+  .levelBadge {
+    width: 100px;
+    height: 110px;
+    margin: 8px auto;
+  }
+
+  .levelBadge strong {
+    font-size: 30px;
+  }
+
+  .rewardBox {
+    padding: 10px;
+    margin: 8px 0;
+  }
+}
+
+.badgeStage{position:relative;display:grid;justify-items:center;padding:10px 0 18px;background:radial-gradient(ellipse,#d5a94d33,transparent 70%);animation:badgePop .7s ease-out}.pedestal{width:150px;height:15px;border-radius:50%;background:linear-gradient(#ffe5a0,#a16b22);box-shadow:0 7px 0 #735020,0 10px 25px #e9b64b55;margin-top:-8px}.modal h2{letter-spacing:2px;color:#ffe2a0}.modal h3{letter-spacing:.5px}.rewardBox{background:linear-gradient(145deg,#29251f,#151925);border-color:#b88a4177}.rewardBox strong{color:#ffe2a0}@media(prefers-reduced-motion:reduce){.badgeStage{animation:none}}
+
+.badgeStage{background:radial-gradient(ellipse at center,#d5a94d38,transparent 68%)}.pedestal{height:19px;background:linear-gradient(#fff1b7,#b27a2a 48%,#694218 70%,#e3b55d);border:1px solid #ffe2a0;box-shadow:0 6px 0 #59401e,0 10px 25px #e9b64b44}.rewardBox{box-shadow:inset 0 1px 0 #ffe2a01a}
+@media(prefers-reduced-motion:no-preference){
+ .rewardBox{animation:velRewardArrival .48s .16s both}
+ .pedestal{animation:velPedestalGlow .8s ease-out both}
+ .button{transition:filter .2s,transform .2s,box-shadow .2s}
+ .button:hover{filter:brightness(1.08);box-shadow:0 6px 20px #d7a94b35}
+ .button:active{transform:scale(.98)}
+}
+@keyframes velRewardArrival{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes velPedestalGlow{from{opacity:.5;box-shadow:0 6px 0 #59401e,0 10px 10px #e9b64b22}to{opacity:1;box-shadow:0 6px 0 #59401e,0 10px 25px #e9b64b44}}
