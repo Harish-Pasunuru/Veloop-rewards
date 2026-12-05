@@ -2,7 +2,7 @@ const KEY="veloop-sound-muted";
 export function isRewardMuted(){try{return localStorage.getItem(KEY)==="true";}catch{return false;}}
 export function setRewardMuted(value){try{localStorage.setItem(KEY,String(value));}catch{}}
  // Separate context survives game unmount during the dashboard transfer.
-export function rewardChime(){
+export function rewardChime({ startDelay = 0.92 } = {}){
    if(isRewardMuted())return;
    let ctx;
    try{
@@ -30,7 +30,7 @@ export function rewardChime(){
            data[offset+j]+=strength*(click+ring);
          }
        };
-       let at=.92;
+       let at=startDelay;
        for(let i=0;i<12;i++){
          const strength=.48+Math.random()*.4;
          impact(at,strength);

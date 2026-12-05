@@ -37,7 +37,7 @@ export default function Dashboard({levelInfo,activities,onPlay,onActivity,onLeve
    if(flight.current||gameTransfer)return false;
    const mission=MISSIONS.find(m=>m.id===id);
    if(!mission||!onDailyClaim(id))return false;
-   rewardChime();
+   rewardChime({ startDelay: 0.12 });
    return launchFlight(mission,rect);
  }
  function launchFlight(mission,rect,previous,onDone){
