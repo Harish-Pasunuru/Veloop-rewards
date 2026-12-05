@@ -305,3 +305,125 @@
 @keyframes signatureSweep {0%,15%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
 @keyframes crystalPulse {0%{opacity:.8;transform:scale(.8)}100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){.signatureFill::after,.crystalActive>span::after{animation:none!important;}}
+
+/* Phase 10.9.6 - Compact Signature Progress */
+
+/* Compact Journey to Elite */
+.dashboard .signatureLevel.compactLevel .progressPanel {
+  padding: 10px 12px !important;
+  border-radius: 13px;
+}
+
+.dashboard .progressPanel .progressPercent {
+  font-size: 13px;
+  padding: 4px 8px;
+}
+
+.signatureMeter {
+  margin: 8px 0 5px !important;
+}
+
+.signatureRail {
+  height: 18px !important;
+}
+
+.signatureDiamond {
+  width: 11px;
+  height: 11px;
+}
+
+.signatureTicks {
+  margin-top: 3px;
+}
+
+.signatureTicks i {
+  height: 3px;
+}
+
+/* Full-width compact Unlock Progress */
+.dashboard .vault .crystalMeter {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-self: stretch;
+  align-self: start;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.crystalHeader {
+  gap: 8px;
+}
+
+.crystalHeader > div {
+  text-align: left;
+}
+
+.crystalHeader strong {
+  font-size: 13px;
+  margin: 0;
+}
+
+.crystalHeader > b {
+  font-size: 16px;
+}
+
+.crystalIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.crystalIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Remove duplicate information */
+.crystalHeader small,
+.crystalFooter {
+  display: none !important;
+}
+
+/* Compact crystal checkpoints */
+.crystalPath {
+  margin: 10px 2px 0 !important;
+}
+
+.crystalStep {
+  gap: 6px;
+}
+
+.crystalStep > span {
+  width: 12px;
+  height: 12px;
+}
+
+.crystalRail {
+  top: 9px;
+  height: 3px;
+}
+
+.crystalStep small {
+  font-size: 10px;
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .dashboard .vault .crystalMeter,
+  .dashboard .signatureLevel.compactLevel .progressPanel {
+    padding: 9px 10px !important;
+  }
+
+  .signatureRail {
+    height: 16px !important;
+  }
+
+  .crystalPath {
+    margin-top: 8px !important;
+  }
+}
