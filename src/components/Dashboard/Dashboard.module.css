@@ -427,3 +427,61 @@
     margin-top: 8px !important;
   }
 }
+/* Assignment-inspired premium dashboard */
+.dashboard .intro{padding:16px 4px;flex-wrap:wrap}.dashboard .intro h1{font-size:clamp(24px,3.2vw,42px);letter-spacing:-.035em;color:#fff7e7}.dashboard .intro h1 em{font-style:normal;color:#f3cd7c}.dashboard .intro p{color:#bfc2cc}.dashboard .card{background:radial-gradient(ellipse at top right,#b48a3220,transparent 55%),linear-gradient(145deg,#191b23,#0e1118);border-color:#c9a65b40}.dashboard .sectionHead h2{color:#f5d58e;letter-spacing:.035em}.dashboard .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.dashboard .stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 8px;background:radial-gradient(ellipse at 50% 0,#a77b3426,transparent 70%),#10131b;border-color:#b99a5638}.dashboard .stat svg{width:54px;height:54px;padding:0;background:none;border:0;filter:drop-shadow(0 3px 8px #d7a74b44)}.dashboard .stat small{min-height:0;color:#bfc2cc}.dashboard .stat strong{color:#f8d789;font-size:clamp(15px,2vw,24px)}.dashboard .earn{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dashboard .earnCard{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:6px;padding:12px 5px;min-height:132px;background:linear-gradient(150deg,#1c202a,#10131a);border-color:#c7a15c32}.dashboard .earnCard:not(:disabled){background:radial-gradient(ellipse at top,#a47b3c29,transparent 70%),#141720;border-color:#c7a15c75}.dashboard .earnIcon{width:58px;height:58px;background:none!important;filter:drop-shadow(0 4px 8px #0009)}.dashboard .earnIcon svg{width:100%;height:100%}.dashboard .earnCard strong{font-size:clamp(11px,1.1vw,15px)}.dashboard .earnCard small{font-size:11px}.dashboard .arcadeScene{background:radial-gradient(ellipse at 50% 75%,#b47b292e,transparent 55%),#090c13;border:1px solid #b58a4138}.dashboard .arcadeScene img{filter:drop-shadow(0 0 12px #eab34a55)}.dashboard .arcadeStats>div{border:1px solid #c6a35c30;background:#0e1118}.dashboard .arcadeButton{box-shadow:0 6px 24px #e7b64d35}.dashboard .earnCard:disabled{opacity:.82}@media(max-width:600px){.dashboard .stats,.dashboard .earn{gap:6px}.dashboard .stat{padding:9px 4px}.dashboard .stat svg{width:40px;height:40px}.dashboard .earnCard{min-height:105px;padding:8px 3px}.dashboard .earnIcon{width:43px;height:43px}.dashboard .earnCard small{font-size:10px}.dashboard .intro{padding:8px 0}}
+
+/* Phase 12.5 — metallic edges and restrained interactive motion */
+.dashboard .card {
+  border: 1px solid transparent;
+  background: linear-gradient(145deg,#1b1c25,#10121a) padding-box,
+    linear-gradient(125deg,#e8c77c88,#67533255 32%,#38364c 65%,#bd995c88) border-box;
+  box-shadow: inset 0 1px 0 #fff1c015, 0 12px 30px #0004;
+}
+.dashboard .stat, .dashboard .earnCard, .dashboard .arcadeStats > div {
+  --metal: #d8b46b;
+  --edgeGlow: #d8b46b40;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background: radial-gradient(ellipse at 50% 0,var(--edgeGlow),transparent 75%) padding-box,
+    linear-gradient(145deg,#20212c,#10131b) padding-box,
+    linear-gradient(135deg,var(--metal),#414052 35%,#242632 65%,var(--metal)) border-box;
+  box-shadow: inset 0 1px 0 #ffffff20, inset 0 -3px 8px #0004, 0 5px 12px #0003;
+  transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .32s ease, filter .32s ease;
+}
+.dashboard .stat:nth-child(1) { --metal:#b993f5; --edgeGlow:#9660db38; }
+.dashboard .stat:nth-child(2) { --metal:#83d9ad; --edgeGlow:#3aa87530; }
+.dashboard .stat:nth-child(3) { --metal:#f2cb78; --edgeGlow:#c58b3438; }
+.dashboard .earnCard:not(:disabled) {
+  border-color: transparent;
+  background: radial-gradient(ellipse at top,#d3a74d29,transparent 75%) padding-box,
+    linear-gradient(145deg,#22222d,#11141c) padding-box,
+    linear-gradient(135deg,#e9c77d,#4b4052 45%,#a98348) border-box;
+}
+.dashboard .stat svg, .dashboard .earnIcon {
+  transition: transform .35s cubic-bezier(.2,.75,.25,1), filter .35s ease;
+}
+.dashboard .stat::after, .dashboard .earnCard:not(:disabled)::after {
+  content: ''; position:absolute; inset:1px; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,#ffffff12 45%,#fff1bf22 50%,transparent 70%);
+  background-size:250% 100%; background-position:100% 0; opacity:0;
+  transition:background-position .65s ease,opacity .3s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .dashboard .stat:hover, .dashboard .earnCard:not(:disabled):hover,
+  .dashboard .arcadeStats > div:hover {
+    z-index:2; transform:translateY(-4px) scale(1.025);
+    box-shadow:inset 0 1px 0 #ffffff35,0 10px 24px #0006,0 0 18px var(--edgeGlow);
+    filter:brightness(1.12);
+  }
+  .dashboard .stat:hover svg, .dashboard .earnCard:not(:disabled):hover .earnIcon {
+    transform:translateY(-2px) scale(1.15); filter:drop-shadow(0 0 9px var(--metal));
+  }
+  .dashboard .stat:hover::after, .dashboard .earnCard:not(:disabled):hover::after {opacity:1;background-position:0 0;}
+}
+.dashboard .earnCard:focus-visible {outline:2px solid #ffe1a0;outline-offset:3px;}
+.dashboard .earnCard:not(:disabled):active {transform:scale(.985);}
+@media (prefers-reduced-motion:reduce) {
+  .dashboard .stat,.dashboard .earnCard,.dashboard .arcadeStats > div,.dashboard .stat svg,.dashboard .earnIcon,.dashboard .stat::after,.dashboard .earnCard::after {transition:none!important;}
+  .dashboard .stat:hover,.dashboard .earnCard:hover,.dashboard .arcadeStats > div:hover,.dashboard .stat:hover svg,.dashboard .earnCard:hover .earnIcon {transform:none!important;}
+}

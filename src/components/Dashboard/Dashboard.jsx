@@ -5,16 +5,10 @@ import {
   Bell,
   ArrowRight,
   Zap,
-  Gamepad2,
   Trophy,
   History,
   LockKeyhole,
   Info,
-  Play,
-  ClipboardList,
-  Users,
-  Flame,
-  Magnet,
 } from "lucide-react";
 import { MISSIONS } from "../../data/missions";
 import DailyCheckIn from "../DailyCheckIn/DailyCheckIn";
@@ -23,14 +17,8 @@ import LevelRoadmap from "../LevelRoadmap/LevelRoadmap";
 import RecentActivity from "../RecentActivity/RecentActivity";
 import { dashboardData } from "../../data/dashboardData";
 import s from "./Dashboard.module.css";
-const icons = {
-  video: Play,
-  tasks: ClipboardList,
-  users: Users,
-  game: Magnet,
-  controller: Gamepad2,
-  flame: Flame,
-};
+import LevelUpModal from "../LevelUpModal/LevelUpModal";
+import RewardArt from "./RewardArt";
 const fmt = (n) => n.toLocaleString();
 export default function Dashboard({
   levelInfo,
@@ -45,6 +33,7 @@ export default function Dashboard({
   gameTransfer,
   onGameTransferDone,
 }) {
+  const [previewLevel, setPreviewLevel] = useState(null);
   const [missionsOpen, setMissionsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [viewedNotifications, setViewedNotifications] = useState([]);
@@ -287,7 +276,9 @@ export default function Dashboard({
     (a) => new Date(a.createdAt).toDateString() === new Date().toDateString(),
   );
   const earned = today.reduce((sum, a) => sum + (Number(a.xp) || 0), 0);
-  const games = today.filter((a) => a.type === "game").length;
+  const [hour] = useState(() => new Date().getHours());
+  const greeting = hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const tasksDone = MISSIONS.filter(m => missions.claimed.includes(m.id)).length;
   return (
     <div className={s.dashboard}>
       <header
@@ -383,10 +374,11 @@ export default function Dashboard({
       <div className={s.intro}>
         <div>
           <span className={s.kicker}>YOUR PROGRESSION CENTER</span>
-          <h1>Level up your rewards.</h1>
-          <p>Welcome, VeLooper. Your next achievement awaits.</p>
+          <h1>{greeting}, <em>VeLooper!</em> <span aria-hidden="true">{hour >= 5 && hour < 17 ? "☀" : "☾"}</span></h1>
+          <p>Level up your journey and unlock exciting rewards every day.</p>
         </div>
         <span className={s.demo}>DEMO EXPERIENCE</span>
+        {import.meta.env.DEV && <button className={s.outline} onClick={() => setPreviewLevel(next || current)}>Preview celebration</button>}
       </div>
       <div className={s.heroGrid}>
         <section
@@ -609,21 +601,17 @@ export default function Dashboard({
       />
       <section className={s.card}>
         <div className={s.sectionHead}>
-          <h2>Today's activity</h2>
-          <span className={s.muted}>Recorded demo activity</span>
+          <h2>⚡ TODAY’S BOOST</h2>
+          <span className={s.muted}>Your daily progress</span>
         </div>
         <div className={s.stats}>
           {[
-            [Zap, "XP earned", `+${fmt(earned)} XP`],
-            [Gamepad2, "Rewarded games", games],
-            [
-              Trophy,
-              "Levels unlocked",
-              today.filter((a) => a.type === "level").length,
-            ],
-          ].map(([Icon, label, value]) => (
+            ["xp", "XP earned", `+${fmt(earned)} XP`],
+            ["tasks", "Tasks claimed", `${tasksDone} / ${MISSIONS.length}`],
+            ["trophy", "Levels unlocked", today.filter(a => a.type === "level").length],
+          ].map(([kind, label, value]) => (
             <div className={s.stat} key={label}>
-              <Icon size={23} />
+              <RewardArt kind={kind} />
               <div>
                 <small>{label}</small>
                 <strong>{value}</strong>
@@ -662,7 +650,7 @@ export default function Dashboard({
         </section>
         <section className={s.card}>
           <div className={s.sectionHead}>
-            <h2>Earn more XP & rewards</h2>
+            <h2>EARN MORE</h2>
           </div>
           <p className={s.muted}>
             Explore earning opportunities. Unsupported features are marked
@@ -670,7 +658,6 @@ export default function Dashboard({
           </p>
           <div className={s.earn}>
             {dashboardData.activities.map((a) => {
-              const Icon = icons[a.icon];
               const active =
                 a.title === "XP Catcher" || a.title === "Daily Tasks";
               return (
@@ -692,7 +679,7 @@ export default function Dashboard({
                   }
                 >
                   <span className={s.earnIcon}>
-                    <Icon size={24} />
+                    <RewardArt kind={a.icon} />
                   </span>
                   <strong>{a.title}</strong>
                   <small>
@@ -725,6 +712,7 @@ export default function Dashboard({
           View all activity <ArrowRight size={16} />
         </button>
       </div>
+      {import.meta.env.DEV && previewLevel && <div><LevelUpModal level={previewLevel} onClose={() => setPreviewLevel(null)} /></div>}
     </div>
   );
 }
