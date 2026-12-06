@@ -1,0 +1,19 @@
+
+> veloop-rewards@0.0.0 lint
+> oxlint
+
+
+  ! File is too long to fit on the screen
+  help: src/components/XPCatcher/XPCatcher.jsx seems like a minified file
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has missing dependencies: 'onGameTransferDone', and 'launchFlight'
+    ,-[src/components/Dashboard/Dashboard.jsx:80:182]
+ 79 |  }
+ 80 |  useEffect(()=>{if(gameTransfer&&!flight.current){launchFlight({xp:gameTransfer.amount},gameTransfer.rect,{xp:gameTransfer.xp,progress:gameTransfer.progress},onGameTransferDone);}},[gameTransfer]);
+    :                                                   ^^^^^^^^^^^^                                                                                                ^^^^^^^^^^^^^^^^^^     ^^^^^^^^^^^^^^
+ 81 |  useEffect(()=>{if(!arrival)return;const timer=setTimeout(()=>setArrival(0),1800);return()=>clearTimeout(timer)},[arrival]);
+    `----
+  help: Either include it or remove the dependency array.
+
+Found 5 warnings and 0 errors.
+Finished in 152ms on 29 files with 104 rules using 14 threads.

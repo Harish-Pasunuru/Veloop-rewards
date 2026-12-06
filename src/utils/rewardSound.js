@@ -49,3 +49,109 @@ export function rewardChime({ startDelay = 0.92 } = {}){
      }).catch(()=>{clearTimeout(timeout);close();});
    }catch{ctx?.close().catch(()=>{});}
  }
+// Premium object collection sound
+export function playCatchSound(ctx, type = "coin") {
+  if (!ctx || ctx.state !== "running" || isRewardMuted()) {
+    return;
+  }
+
+  try {
+    const rate = ctx.sampleRate;
+    const duration = 0.24;
+
+    const buffer = ctx.createBuffer(
+      1,
+      Math.ceil(rate * duration),
+      rate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    const profiles = {
+      coin: {
+        frequencies: [1250, 2370, 4180, 6250],
+        decay: 38,
+        noise: 0.65,
+      },
+
+      xp: {
+        frequencies: [420, 850, 1600],
+        decay: 45,
+        noise: 0.25,
+      },
+
+      gem: {
+        frequencies: [1800, 2950, 4650, 7100],
+        decay: 24,
+        noise: 0.35,
+      },
+    };
+
+    const profile = profiles[type] || profiles.coin;
+
+    let previous = 0;
+
+    for (let i = 0; i < data.length; i++) {
+      const t = i / rate;
+      const noise = Math.random() * 2 - 1;
+
+      const impact =
+        (noise - previous * 0.8) *
+        Math.exp(-t * 260) *
+        profile.noise;
+
+      previous = noise;
+
+      let ring = 0;
+
+      profile.frequencies.forEach((frequency, index) => {
+        ring +=
+          Math.sin(2 * Math.PI * frequency * t) *
+          Math.exp(-t * (profile.decay + index * 14)) *
+          0.2;
+      });
+
+      const bounceTime = t - 0.035;
+
+      const bounce =
+        bounceTime > 0
+          ? Math.sin(2 * Math.PI * 2100 * bounceTime) *
+            Math.exp(-bounceTime * 110) *
+            0.16
+          : 0;
+
+      data[i] = impact + ring + bounce;
+    }
+
+    let peak = 0;
+
+    for (const sample of data) {
+      peak = Math.max(peak, Math.abs(sample));
+    }
+
+    if (peak > 0) {
+      for (let i = 0; i < data.length; i++) {
+        data[i] *= 0.8 / peak;
+      }
+    }
+
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+
+    source.buffer = buffer;
+    gain.gain.value = 0.42;
+
+    source.connect(gain);
+    gain.connect(ctx.destination);
+
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+    };
+
+    source.start();
+
+  } catch {
+    // Gameplay continues if audio is unavailable.
+  }
+}
