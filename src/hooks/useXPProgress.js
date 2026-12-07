@@ -10,10 +10,8 @@ import { getLevelInfo, LEVELS } from "../data/levels";
 import { isLevelRewardClaimed } from "../utils/levelRewards";
 
 const STORAGE_KEY = "veloop-demo-xp-v1";
+const PENDING_KEY = "veloop-pending-levels-v1";
 const INITIAL_XP = 6420;
-
-const INITIAL_LEVEL =
-  getLevelInfo(INITIAL_XP).current.level;
 
 function readSavedXP() {
   try {
@@ -31,17 +29,6 @@ function readSavedXP() {
   }
 }
 
-function getPendingRewards(xp) {
-  const currentLevel = getLevelInfo(xp).current.level;
-
-  return LEVELS.filter(
-    (level) =>
-      level.level > INITIAL_LEVEL &&
-      level.level <= currentLevel &&
-      !isLevelRewardClaimed(level.level)
-  ).sort((a, b) => a.level - b.level);
-}
-
 function saveXP(xp) {
   try {
     localStorage.setItem(STORAGE_KEY, String(xp));
@@ -50,14 +37,61 @@ function saveXP(xp) {
   }
 }
 
+function readPendingLevels() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(PENDING_KEY) || "[]"
+    );
+
+    return Array.isArray(saved)
+      ? saved.filter(Number.isSafeInteger)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePendingLevels(levels) {
+  try {
+    localStorage.setItem(
+      PENDING_KEY,
+      JSON.stringify(levels)
+    );
+  } catch {
+    // Storage may be unavailable.
+  }
+}
+
+function getPendingRewards(xp, pendingLevels) {
+  const currentLevel = getLevelInfo(xp).current.level;
+
+  return LEVELS.filter(
+    (level) =>
+      level.level > 1 &&
+      level.level <= currentLevel &&
+      pendingLevels.includes(level.level) &&
+      !isLevelRewardClaimed(level.level)
+  ).sort((a, b) => a.level - b.level);
+}
+
 export default function useXPProgress() {
-  const [totalXP, setTotalXP] = useState(readSavedXP);
+  const [initial] = useState(() => ({
+    xp: readSavedXP(),
+    pending: readPendingLevels(),
+  }));
+
+  const [totalXP, setTotalXP] = useState(initial.xp);
+
+  const xpRef = useRef(initial.xp);
+  const pendingRef = useRef(initial.pending);
 
   const [levelUp, setLevelUp] = useState(
-    () => getPendingRewards(readSavedXP())[0] || null
+    () =>
+      getPendingRewards(
+        initial.xp,
+        initial.pending
+      )[0] || null
   );
-
-  const xpRef = useRef(totalXP);
 
   useEffect(() => {
     saveXP(totalXP);
@@ -68,30 +102,68 @@ export default function useXPProgress() {
       return;
     }
 
-    const next = xpRef.current + amount;
+    const previousXP = xpRef.current;
+    const nextXP = previousXP + amount;
 
-    if (!Number.isSafeInteger(next)) return;
+    if (!Number.isSafeInteger(nextXP)) return;
 
-    xpRef.current = next;
+    const previousLevel =
+      getLevelInfo(previousXP).current.level;
 
-    saveXP(next);
-    setTotalXP(next);
+    const nextLevel =
+      getLevelInfo(nextXP).current.level;
 
-    const pending = getPendingRewards(next);
+    const unlockedLevels = LEVELS.filter(
+      (level) =>
+        level.level > previousLevel &&
+        level.level <= nextLevel &&
+        !isLevelRewardClaimed(level.level)
+    ).map((level) => level.level);
+
+    pendingRef.current = [
+      ...new Set([
+        ...pendingRef.current,
+        ...unlockedLevels,
+      ]),
+    ].sort((a, b) => a - b);
+
+    savePendingLevels(pendingRef.current);
+
+    xpRef.current = nextXP;
+
+    saveXP(nextXP);
+    setTotalXP(nextXP);
+
+    const pending = getPendingRewards(
+      nextXP,
+      pendingRef.current
+    );
 
     setLevelUp(pending[0] || null);
   }, []);
 
   const resetXP = useCallback(() => {
     xpRef.current = INITIAL_XP;
+    pendingRef.current = [];
 
+    savePendingLevels([]);
     saveXP(INITIAL_XP);
+
     setTotalXP(INITIAL_XP);
     setLevelUp(null);
   }, []);
 
   const closeLevelUp = useCallback(() => {
-    const pending = getPendingRewards(xpRef.current);
+    pendingRef.current = pendingRef.current.filter(
+      (level) => !isLevelRewardClaimed(level)
+    );
+
+    savePendingLevels(pendingRef.current);
+
+    const pending = getPendingRewards(
+      xpRef.current,
+      pendingRef.current
+    );
 
     setLevelUp(pending[0] || null);
   }, []);

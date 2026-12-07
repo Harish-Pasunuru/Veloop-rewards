@@ -1,12 +1,18 @@
 
-import { useState, useRef, useEffect } from "react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  lazy,
+  Suspense
+} from "react";
 
 import DashboardStates from "./components/DashboardStates/DashboardStates";
 import Dashboard from "./components/Dashboard/Dashboard";
 import BottomNav from "./components/BottomNav";
 import XPCatcher from "./components/XPCatcher/XPCatcher";
 import LevelRoadmap from "./components/LevelRoadmap/LevelRoadmap";
-import LevelUpModal from "./components/LevelUpModal/LevelUpModal";
+
 import RecentActivity from "./components/RecentActivity/RecentActivity";
 
 import useDailyMissions from "./hooks/useDailyMissions";
@@ -22,7 +28,9 @@ import "./App.module.css";
 import "./phase2.css";
 import "./phase5.css";
 import "./navigation.css";
-
+const LevelUpModal = lazy(
+  () => import("./components/LevelUpModal/LevelUpModal")
+);
 export default function App() {
   const [page, setPage] = useState("dashboard");
   const [gameTransfer,setGameTransfer]=useState(null);
@@ -168,11 +176,13 @@ export default function App() {
       </div>
       {page !== "game" && <footer className={`nav-dock ${dockHidden ? "dock-hidden" : ""}`} onFocusCapture={() => setDockHidden(false)}><BottomNav page={page} onNavigate={navigate} /></footer>}
 {levelUp && !transferring && (
-  <LevelUpModal
-    key={levelUp.level}
-    level={levelUp}
-    onClose={closeLevelUp}
-  />
+  <Suspense fallback={null}>
+    <LevelUpModal
+      key={levelUp.level}
+      level={levelUp}
+      onClose={closeLevelUp}
+    />
+  </Suspense>
 )}
     </main>
   );

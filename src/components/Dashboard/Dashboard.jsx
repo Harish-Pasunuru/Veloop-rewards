@@ -378,7 +378,7 @@ export default function Dashboard({
           <p>Level up your journey and unlock exciting rewards every day.</p>
         </div>
         <span className={s.demo}>DEMO EXPERIENCE</span>
-        {import.meta.env.DEV && <button className={s.outline} onClick={() => setPreviewLevel(next || current)}>Preview celebration</button>}
+       
       </div>
       <div className={s.heroGrid}>
         <section
