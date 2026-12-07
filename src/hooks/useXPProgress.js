@@ -1,13 +1,31 @@
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { getLevelInfo } from "../data/levels";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  getLevelInfo,
+  LEVELS,
+} from "../data/levels";
+
+import {
+  isLevelRewardClaimed,
+} from "../utils/levelRewards";
 
 const STORAGE_KEY = "veloop-demo-xp-v1";
 const INITIAL_XP = 6420;
 
+const INITIAL_LEVEL =
+  getLevelInfo(INITIAL_XP).current.level;
+
+// Read saved XP
 function readSavedXP() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
+
     if (saved === null) return INITIAL_XP;
 
     const xp = Number(saved);
@@ -20,21 +38,51 @@ function readSavedXP() {
   }
 }
 
+// Find unlocked but unclaimed rewards
+function getPendingRewards(xp) {
+  const currentLevel = getLevelInfo(xp).current.level;
+
+  return LEVELS.filter(
+    (level) =>
+      level.level > INITIAL_LEVEL &&
+      level.level <= currentLevel &&
+      !isLevelRewardClaimed(level.level)
+  ).sort((a, b) => a.level - b.level);
+}
+
+// Save XP immediately
+function saveXP(xp) {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      String(xp)
+    );
+  } catch {
+    // Storage is optional for this demo.
+  }
+}
+
 export default function useXPProgress() {
-  const [totalXP, setTotalXP] = useState(readSavedXP);
-  const [levelUp, setLevelUp] = useState(null);
+  const [totalXP, setTotalXP] =
+    useState(readSavedXP);
+
+  const [levelUp, setLevelUp] = useState(
+    () => getPendingRewards(readSavedXP())[0] || null
+  );
+
   const xpRef = useRef(totalXP);
 
+  // Maintain persistent XP
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, String(totalXP));
-    } catch {
-      // Storage is optional for this demo.
-    }
+    saveXP(totalXP);
   }, [totalXP]);
 
+  // Award XP and detect new milestones
   const addXP = useCallback((amount) => {
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
+    if (
+      !Number.isSafeInteger(amount) ||
+      amount <= 0
+    ) {
       return;
     }
 
@@ -43,25 +91,44 @@ export default function useXPProgress() {
 
     if (!Number.isSafeInteger(next)) return;
 
-    const oldLevel = getLevelInfo(previous).current.level;
-    const newLevel = getLevelInfo(next).current;
+    const oldLevel =
+      getLevelInfo(previous).current.level;
+
+    const newLevel =
+      getLevelInfo(next).current.level;
 
     xpRef.current = next;
+
+    // Save before updating the interface
+    saveXP(next);
+
     setTotalXP(next);
 
-    if (newLevel.level > oldLevel) {
-      setLevelUp(newLevel);
+    // Detect newly unlocked rewards
+    if (newLevel > oldLevel) {
+      const pending = getPendingRewards(next);
+
+      setLevelUp(pending[0] || null);
     }
   }, []);
 
+  // Reset demo progress
   const resetXP = useCallback(() => {
     xpRef.current = INITIAL_XP;
+
+    saveXP(INITIAL_XP);
+
     setTotalXP(INITIAL_XP);
     setLevelUp(null);
   }, []);
 
+  // Close celebration and check remaining rewards
   const closeLevelUp = useCallback(() => {
-    setLevelUp(null);
+    const pending = getPendingRewards(
+      xpRef.current
+    );
+
+    setLevelUp(pending[0] || null);
   }, []);
 
   return {
@@ -70,6 +137,6 @@ export default function useXPProgress() {
     addXP,
     resetXP,
     levelUp,
-    closeLevelUp
+    closeLevelUp,
   };
 }

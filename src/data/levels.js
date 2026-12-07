@@ -5,7 +5,7 @@ export const LEVELS = [
   { level: 3, minXP: 3000, name: "Achiever", reward: "100 VEs" },
   { level: 4, minXP: 5000, name: "Champion", reward: "10 Gems" },
   { level: 5, minXP: 8000, name: "Elite", reward: "500 VEs" },
-  { level: 6, minXP: 12000, name: "Master", reward: "25 Gems" },
+  { level: 6, minXP: 12000, name: "Master", reward: "500 VEs + 25 Gems" },
   { level: 7, minXP: 17000, name: "Legend", reward: "Premium Badge" },
   { level: 8, minXP: 23000, name: "Ultimate", reward: "750 VEs" }
 ];

@@ -722,3 +722,7 @@ button:focus-visible {outline:3px solid #ffe4a0;outline-offset:3px}
 @media(max-width:767px){.app-shell{padding:12px 10px 30px!important}.premium-hero{border-radius:21px;padding:19px}.hero-layout{grid-template-columns:minmax(0,1fr);margin:22px 0}.hero-highlight{min-height:185px}.hero-orbit{width:180px;height:180px}.orbit-two{width:145px;height:145px}.hero-level-seal{width:115px;height:130px}.hero-level-seal strong{font-size:42px}.hero-copy h1{font-size:clamp(30px,7vw,45px)}.hero-actions{gap:9px}.premium-action{flex:1;min-width:130px;padding:10px 12px;font-size:13px}.dashboard-content{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.panel{padding:17px!important;border-radius:19px!important}.bottom-nav{bottom:5px!important}.nav-item{padding:9px 3px!important;font-size:10px!important}.hero-progress{padding:13px}.hero-progress-top strong{font-size:21px}}
 @media(max-width:380px){.brand-lockup{font-size:19px}.hero-copy h1{font-size:30px}.hero-highlight{min-height:165px}.hero-progress-bottom{font-size:10px}.boost-grid,.earn-grid{gap:7px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* VELOOP assignment mandatory body background */
+body {
+  background-color: #161827 !important;
+}

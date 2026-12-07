@@ -14,7 +14,9 @@ import { MISSIONS } from "./data/missions";
 import useXPProgress from "./hooks/useXPProgress";
 import useActivityHistory from "./hooks/useActivityHistory";
 import { getLevelInfo, LEVELS } from "./data/levels";
-
+import {
+  resetLevelRewards,
+} from "./utils/levelRewards";
 
 import "./App.module.css";
 import "./phase2.css";
@@ -91,13 +93,21 @@ export default function App() {
   const navigate = (target) => { if (target !== "dashboard" && transferring) { setGameTransfer(null); setTransferring(false); } if(target === "levels") daily.mark("levels"); setDockHidden(false); lastScroll.current = 0; setPage(target); scrollArea.current?.scrollTo(0, 0); };
 
   const resetDemo = () => {
-    if (!window.confirm("Reset all demo XP, missions and activity?")) return;
-    daily.reset();
-    resetXP();
-    clearActivities();
-    setPage("dashboard");
-  };
+  if (
+    !window.confirm(
+      "Reset all demo XP, missions, activity and claimed rewards?"
+    )
+  ) return;
 
+  resetLevelRewards();
+  daily.reset();
+  resetXP();
+  clearActivities();
+
+  setGameTransfer(null);
+  setTransferring(false);
+  setPage("dashboard");
+};
   return (
     <main className={`app-shell position-relative nav-shell ${page === "game" ? "nav-game" : ""}`}>
       <div className="nav-scroll-area" ref={scrollArea} onScroll={handleScroll}>
@@ -144,13 +154,13 @@ export default function App() {
 
       </div>
       {page !== "game" && <footer className={`nav-dock ${dockHidden ? "dock-hidden" : ""}`} onFocusCapture={() => setDockHidden(false)}><BottomNav page={page} onNavigate={navigate} /></footer>}
-
-      {levelUp && !transferring && (
-        <LevelUpModal
-          level={levelUp}
-          onClose={closeLevelUp}
-        />
-      )}
+{levelUp && !transferring && (
+  <LevelUpModal
+    key={levelUp.level}
+    level={levelUp}
+    onClose={closeLevelUp}
+  />
+)}
     </main>
   );
 }
