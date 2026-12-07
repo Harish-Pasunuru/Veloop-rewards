@@ -1,5 +1,12 @@
 import { rewardChime } from "../../utils/rewardSound";
-import { useState, useEffect, useRef, useCallback } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  lazy,
+  Suspense,
+} from "react";
 import useAnimatedProgress from "../../hooks/useAnimatedProgress";
 import {
   Bell,
@@ -17,8 +24,10 @@ import LevelRoadmap from "../LevelRoadmap/LevelRoadmap";
 import RecentActivity from "../RecentActivity/RecentActivity";
 import { dashboardData } from "../../data/dashboardData";
 import s from "./Dashboard.module.css";
-import LevelUpModal from "../LevelUpModal/LevelUpModal";
 import RewardArt from "./RewardArt";
+const LevelUpModal = lazy(
+  () => import("../LevelUpModal/LevelUpModal")
+);
 const fmt = (n) => n.toLocaleString();
 export default function Dashboard({
   levelInfo,
@@ -712,7 +721,14 @@ export default function Dashboard({
           View all activity <ArrowRight size={16} />
         </button>
       </div>
-      {import.meta.env.DEV && previewLevel && <div><LevelUpModal level={previewLevel} onClose={() => setPreviewLevel(null)} /></div>}
+     {import.meta.env.DEV && previewLevel && (
+  <Suspense fallback={null}>
+    <LevelUpModal
+      level={previewLevel}
+      onClose={() => setPreviewLevel(null)}
+    />
+  </Suspense>
+)}
     </div>
   );
 }
