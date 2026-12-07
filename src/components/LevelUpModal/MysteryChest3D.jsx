@@ -1,0 +1,22 @@
+import { useRef, useMemo } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { RoundedBox, ContactShadows } from '@react-three/drei';
+import * as THREE from 'three';
+const gold='#dca94d', purple='#30204e';
+const clamp=THREE.MathUtils.clamp;
+const ease=x=>1-Math.pow(1-clamp(x,0,1),3);
+function Box({size,position,color=purple,metalness=.35,rotation}){return <RoundedBox args={size} radius={.045} smoothness={3} position={position} rotation={rotation}><meshStandardMaterial color={color} metalness={metalness} roughness={.28}/></RoundedBox>}
+function Scene({rewards}){
+ const root=useRef(),lid=useRef(),light=useRef(),loot=useRef(),particles=useRef(),chest=useRef(); const start=useRef(null); const {viewport}=useThree();
+ const points=useMemo(()=>Array.from({length:48},(_,i)=>[Math.sin(i*2.4),Math.cos(i*1.7),Math.cos(i*2.4)]),[]);
+ useFrame(({clock})=>{if(start.current===null)start.current=clock.elapsedTime;const t=clock.elapsedTime-start.current;const shake=t>1&&t<3?Math.sin((t-1)/2*Math.PI):0;root.current.scale.setScalar(Math.min(1,viewport.width/6.6,viewport.height/5.8));chest.current.position.y=-.65+(1-ease(t))*-.7-ease((t-5)/1.3)*.65;chest.current.rotation.z=Math.sin(t*43)*shake*.055;chest.current.rotation.y=-.32+Math.sin(t*35)*shake*.045;chest.current.position.x=Math.sin(t*48)*shake*.045;lid.current.rotation.x=-1.95*ease((t-3)/1.2);light.current.intensity=shake*4+ease((t-3)/.6)*12;loot.current.visible=t>3.65;loot.current.children.forEach((g,i)=>{const p=ease((t-3.65-i*.12)/1.7);g.position.set((i-(rewards.length-1)/2)*1.8*p,-.1+2.1*p,.1+1.1*p);g.scale.setScalar(Math.max(.001,p));g.rotation.y=t*.8+i;});particles.current.children.forEach((g,i)=>{const p=clamp((t-3.1)/2.5,0,1);g.visible=t>3.1&&p<1;g.position.set(points[i][0]*3*p,.2+points[i][1]*2*p+2*p,points[i][2]*2*p);g.scale.setScalar(1-p);});});
+ return <group ref={root}><group ref={chest} position={[0,-.65,0]} rotation={[0,-.32,0]}>
+ <Box size={[3.4,.18,2.05]} position={[0,-.65,0]} color={gold} metalness={.85}/><Box size={[3.15,.16,1.85]} position={[0,-.48,0]}/>
+ {[-1,1].map(s=><group key={s}><Box size={[3.3,1.1,.16]} position={[0,.05,s*.91]}/><Box size={[.16,1.1,1.85]} position={[s*1.57,.05,0]}/><Box size={[3.42,.12,.22]} position={[0,.61,s*.94]} color={gold} metalness={.85}/><Box size={[.22,.12,1.95]} position={[s*1.59,.61,0]} color={gold} metalness={.85}/>{[-1.25,1.25].map(x=><Box key={x} size={[.22,1.15,.12]} position={[x,.04,s*1.01]} color={gold} metalness={.85}/>)}<Box size={[.12,.98,1.8]} position={[s*1.66,.03,0]} color={gold} metalness={.85}/></group>)}
+ <Box size={[.48,.52,.16]} position={[0,.35,1.06]} color={gold} metalness={.9}/><mesh position={[0,.35,1.15]}><cylinderGeometry args={[.075,.075,.025,24]}/><meshStandardMaterial color="#15101f"/></mesh>
+ <group ref={lid} position={[0,.67,-1]}><Box size={[3.42,.16,2]} position={[0,0,1]} color={gold} metalness={.85}/><Box size={[3.25,.58,1.88]} position={[0,.31,1]}/>{[-1.25,1.25].map(x=><Box key={x} size={[.24,.66,1.98]} position={[x,.31,1]} color={gold} metalness={.85}/>)}<mesh position={[0,.3,1.98]} rotation={[0,0,Math.PI/4]}><boxGeometry args={[.33,.33,.12]}/><meshStandardMaterial color="#b18aff" metalness={.55} roughness={.15}/></mesh></group>
+ <pointLight ref={light} position={[0,.65,0]} color="#ffcf70" intensity={0} distance={6}/></group>
+ <group ref={loot} visible={false}>{rewards.map((r,i)=><group key={i}>{/gem/i.test(r)?<mesh><octahedronGeometry args={[.65,0]}/><meshStandardMaterial color="#a774ff" metalness={.5} roughness={.12} emissive="#4b168a" emissiveIntensity={.4}/></mesh>:/VE/i.test(r)?Array.from({length:4},(_,n)=><mesh key={n} position={[0,n*.15,0]}><cylinderGeometry args={[.55,.55,.13,48]}/><meshStandardMaterial color={gold} metalness={.9} roughness={.2}/></mesh>):<mesh><dodecahedronGeometry args={[.6,0]}/><meshStandardMaterial color={gold} metalness={.85} roughness={.2}/></mesh>}</group>)}</group>
+ <group ref={particles}>{points.map((_,i)=><mesh key={i}><sphereGeometry args={[.035,6,6]}/><meshBasicMaterial color={i%3?'#ffe0a0':'#c5a0ff'}/></mesh>)}</group></group>
+}
+export default function MysteryChest3D({rewards}){return <Canvas camera={{position:[0,3.2,8.5],fov:43}} dpr={[1,1.5]} fallback={<p>Preparing your milestone rewards…</p>}><ambientLight intensity={.7}/><directionalLight position={[4,6,5]} intensity={3} color="#fff1cc"/><directionalLight position={[-4,3,-3]} intensity={3} color="#a98aff"/><Scene rewards={rewards}/><ContactShadows position={[0,-1.4,0]} opacity={.65} scale={10} blur={2}/></Canvas>}

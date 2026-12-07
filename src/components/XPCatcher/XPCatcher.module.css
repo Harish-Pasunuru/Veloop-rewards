@@ -131,3 +131,245 @@
 
 /* Phase 10.8: reduce continuous decorative rendering. */
  .playPage .frozen .falling *{animation-play-state:paused} @media(max-width:600px){.playPage .falling .coin,.playPage .falling .xp,.playPage .falling .gem{animation:none}.arenaAtmosphere>i:nth-child(3n){display:none}.playPage .nebula{animation-duration:18s}}
+/* Premium entrance — append after existing XPCatcher.module.css rules */
+.startPage{max-width:1120px;padding:8px 10px;gap:14px;position:relative;isolation:isolate}
+.startPage .header{padding:10px 14px;border:1px solid #a78b555c;border-radius:20px;background:linear-gradient(120deg,#252b3d,#171b2a);text-align:center;box-shadow:0 8px 24px #080a1338}
+.startPage .header h1{color:#fff0ce;font-weight:850;letter-spacing:-.035em}
+.startPage .icon{flex:none;background:linear-gradient(145deg,#373346,#171b29) padding-box,linear-gradient(135deg,#ffe5a1,#80602f,#49435b) border-box;border:1px solid transparent;box-shadow:inset 0 1px #ffffff20,0 4px 12px #0004}
+.startPage .panel{position:relative;isolation:isolate;overflow:hidden;min-height:0;padding:clamp(16px,3vh,32px) clamp(14px,4vw,48px);gap:clamp(10px,1.8vh,20px);border:1px solid transparent;border-radius:28px;background:radial-gradient(ellipse at 50% 0,#49366a,transparent 60%),linear-gradient(145deg,#222a40,#131725) padding-box; background:linear-gradient(145deg,#242b40,#171b2b 65%,#211b30) padding-box,linear-gradient(125deg,#ffe4a0,#806238 25%,#8067ad 55%,#e9bd70) border-box;box-shadow:inset 0 0 0 5px #d5b4780c,0 18px 50px #080a1466}
+.startPage .panel::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,#7950bb55,transparent 55%),radial-gradient(ellipse at 10% 80%,#b98a3022,transparent 45%),radial-gradient(circle,#ffe5b077 1px,transparent 1.6px);background-size:100% 100%,100% 100%,61px 53px;opacity:.65}
+.startPage .panel::after{content:'';position:absolute;inset:8px;pointer-events:none;border-radius:20px;background:linear-gradient(90deg,#ffe2a1,#b17c35) top left/34px 2px no-repeat,linear-gradient(#ffe2a1,#b17c35) top left/2px 34px no-repeat,linear-gradient(270deg,#ffe2a1,#b17c35) top right/34px 2px no-repeat,linear-gradient(#ffe2a1,#b17c35) top right/2px 34px no-repeat,linear-gradient(90deg,#ffe2a1,#b17c35) bottom left/34px 2px no-repeat,linear-gradient(0deg,#ffe2a1,#b17c35) bottom left/2px 34px no-repeat,linear-gradient(270deg,#ffe2a1,#b17c35) bottom right/34px 2px no-repeat,linear-gradient(0deg,#ffe2a1,#b17c35) bottom right/2px 34px no-repeat}
+.startPage .art{width:min(100%,340px);height:clamp(125px,23dvh,205px);padding-top:8px;isolation:isolate}
+.startPage .art::before{content:'';position:absolute;z-index:-1;width:65%;height:90%;left:17.5%;top:5%;border:1px dashed #d5ad7466;border-radius:50%;box-shadow:0 0 24px #b487f333,inset 0 0 28px #b487f322}
+.startPage .art::after{content:'';position:absolute;z-index:-1;bottom:0;left:12%;width:76%;height:20%;border:2px solid #e9b64b66;border-radius:50%;box-shadow:0 0 18px #e9b64b44,inset 0 0 16px #e9b64b33}
+.startPage .art svg{height:65%;width:auto;left:50%;bottom:4%;transform:translateX(-50%);filter:drop-shadow(0 0 15px #e9b64b88)}
+.startPage .art>.item{width:clamp(36px,6dvh,54px)}
+.startPage .eyebrow{padding:7px 14px;border:1px solid #d8b66c66;border-radius:999px;background:#171b2c;color:#ffe0a0;letter-spacing:.14em;font-size:10px}
+.startPage .panel h2{font-size:clamp(26px,4vw,46px);font-weight:850;letter-spacing:-.045em;color:#ffe3a1;text-shadow:0 4px 24px #e9b64b30;line-height:1.12}
+.startPage .panel p{color:#d0d5e4;line-height:1.5;max-width:65ch}
+.startPage .legend{gap:clamp(7px,1.5vw,18px);max-width:900px}
+.startPage .legend>div{--accent:#f5ce7e;--tint:#b5843033;position:relative;min-width:0;padding:clamp(10px,2vh,20px) 5px;border:1px solid transparent;border-radius:18px;background:radial-gradient(ellipse at top,var(--tint),transparent 75%) padding-box,linear-gradient(145deg,#262b3d,#151a28) padding-box,linear-gradient(145deg,var(--accent),#34394d 70%) border-box;box-shadow:inset 0 1px #ffffff12,0 6px 15px #0003;gap:6px}
+.startPage .legend>div:nth-child(2){--accent:#c7a0ff;--tint:#9863d744}
+.startPage .legend>div:nth-child(3){--accent:#8de6b6;--tint:#3a9d7044}
+.startPage .legend strong{color:var(--accent);font-size:clamp(18px,2.5vw,25px);font-weight:850}
+.startPage .legend small{color:#d0d5e4;font-size:12px}
+.startPage .panel button{position:relative;overflow:hidden;width:min(100%,900px);min-height:52px;border:1px solid #ffe6a5;border-radius:15px;background:linear-gradient(110deg,#fff0b6,#edbe60 55%,#b8802b);color:#201508;font-weight:850;box-shadow:0 6px 22px #dba84b38,inset 0 1px #fff9}
+.startPage .panel button::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#ffffff70 48%,transparent 65%);transform:translateX(-110%)}
+.startPage button:focus-visible{outline:3px solid #fff0bd;outline-offset:4px}
+.startPage .note{color:#bfc7da;line-height:1.5}
+@media(hover:hover){.startPage .legend>div:hover{transform:translateY(-4px);box-shadow:0 8px 24px var(--tint)}.startPage .panel button:hover{box-shadow:0 8px 28px #e9b64b66}.startPage .icon:hover{border-color:#ffe3a1}}
+.startPage .panel button:active{transform:scale(.985)}
+@media(prefers-reduced-motion:no-preference){
+.startPage .panel{animation:velLobbyEnter .5s ease-out both}
+.startPage .panel::before{animation:velLobbyGlow 4s ease-in-out 1 alternate}
+.startPage .art::before{animation:velLobbyRing 5s ease-out 1}
+.startPage .art svg{animation:velLobbyBasket 2.4s ease-in-out 2}
+.startPage .art>.item{animation:velLobbyFloat 2s ease-in-out 2}
+.startPage .art>.item:nth-child(2){animation-delay:.3s}.startPage .art>.item:nth-child(3){animation-delay:.6s}
+.startPage .legend>div,.startPage .icon,.startPage .panel button{transition:transform .2s,box-shadow .2s,border-color .2s}
+.startPage .panel button::after{animation:velLobbyShine 2s 1s ease-in-out 2}
+}
+@keyframes velLobbyEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes velLobbyGlow{from{opacity:.4}to{opacity:.85}}
+@keyframes velLobbyRing{to{transform:rotate(180deg)}}
+@keyframes velLobbyBasket{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes velLobbyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes velLobbyShine{0%,20%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@media(max-width:600px){.startPage{padding:5px 4px;gap:9px}.startPage .header{padding:8px;gap:5px;border-radius:15px}.startPage .header small{font-size:9px;letter-spacing:1px}.startPage .panel{padding:16px 10px;gap:10px;border-radius:20px}.startPage .art{height:clamp(110px,20dvh,150px)}.startPage .legend>div{border-radius:12px;padding:10px 3px}.startPage .legend small{font-size:10px}.startPage .panel p{font-size:13px}.startPage .panel button{min-height:48px}}
+@media(max-height:650px) and (min-width:601px){.startPage .panel{padding:12px 20px;gap:8px}.startPage .art{height:110px}.startPage .panel h2{font-size:30px}.startPage .legend>div{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.startPage .panel,.startPage .panel::before,.startPage .art::before,.startPage .art svg,.startPage .art>.item,.startPage .panel button::after{animation:none!important}.startPage .legend>div,.startPage button{transition:none!important}.startPage .legend>div:hover,.startPage button:active{transform:none}}
+
+/* =====================================
+   VELOOP SIGNATURE PAUSE EXPERIENCE
+===================================== */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(9, 12, 24, 0.76);
+  backdrop-filter: blur(8px);
+  border-radius: inherit;
+  overflow: auto;
+}
+
+.pauseCard {
+  position: relative;
+  width: min(100%, 380px);
+  box-sizing: border-box;
+  padding: 28px 24px;
+  text-align: center;
+  border-radius: 26px;
+  border: 1px solid rgba(245, 196, 94, 0.55);
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(160, 110, 240, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #292e40, #141824);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(245, 196, 94, 0.1),
+    inset 0 1px rgba(255, 255, 255, 0.1);
+
+  animation: pauseEntrance 0.4s ease-out both;
+}
+
+.pauseEmblem {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 24px;
+  color: #ffe5a1;
+  background: linear-gradient(145deg, #53442e, #232638);
+  border: 1px solid #e8bc68;
+  box-shadow: 0 0 25px rgba(245, 196, 94, 0.2);
+  animation: pauseGlow 3s ease-in-out infinite;
+}
+
+.pauseLabel {
+  color: #f5c45e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.pauseCard h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(25px, 5vw, 34px);
+  color: #ffe5a1;
+  font-weight: 850;
+}
+
+.pauseCard p {
+  color: #b9bfd0;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.pauseStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pauseStats > div {
+  display: grid;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: rgba(10, 14, 25, 0.5);
+  border: 1px solid rgba(245, 196, 94, 0.16);
+}
+
+.pauseStats small {
+  font-size: 11px;
+  color: #b9bfd0;
+}
+
+.pauseStats strong {
+  font-size: 25px;
+  color: #ffe5a1;
+}
+
+.pauseCard button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pauseCard button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(245, 196, 94, 0.28);
+}
+
+.pauseCard button:active {
+  transform: scale(0.98);
+}
+
+@keyframes pauseEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pauseGlow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(245, 196, 94, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(245, 196, 94, 0.35);
+  }
+}
+
+/* Compact challenge entrance */
+
+@media (min-width: 769px) {
+  .startPage .panel {
+    padding-block: 20px;
+    gap: 12px;
+  }
+
+  .startPage .art {
+    max-height: 180px;
+  }
+
+  .startPage .panel h2 {
+    margin-block: 8px;
+  }
+
+  .startPage .legend > div {
+    padding-block: 12px;
+  }
+}
+
+/* Mobile pause optimization */
+
+@media (max-width: 480px) {
+  .pauseCard {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+
+  .pauseEmblem {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
+    border-radius: 17px;
+  }
+
+  .pauseStats > div {
+    padding: 10px 6px;
+  }
+
+  .pauseCard p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pauseCard,
+  .pauseEmblem {
+    animation: none;
+  }
+
+  .pauseCard button {
+    transition: none;
+  }
+}

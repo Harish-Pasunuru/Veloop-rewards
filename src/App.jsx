@@ -1,5 +1,5 @@
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import DashboardStates from "./components/DashboardStates/DashboardStates";
 import Dashboard from "./components/Dashboard/Dashboard";
@@ -28,6 +28,16 @@ export default function App() {
   const [gameTransfer,setGameTransfer]=useState(null);
   const scrollArea = useRef(null);
   const [transferring, setTransferring] = useState(false);
+  useEffect(() => {
+  if (!transferring) return;
+
+  const timeout = setTimeout(() => {
+    setGameTransfer(null);
+    setTransferring(false);
+  }, 3000);
+
+  return () => clearTimeout(timeout);
+}, [transferring]);
   const [dockHidden, setDockHidden] = useState(false);
   const lastScroll = useRef(0);
   const handleScroll = (event) => {
@@ -123,7 +133,10 @@ export default function App() {
             {page === "dashboard" && (
               <DashboardStates>{empty => <Dashboard levelInfo={levelInfo} activities={empty ? [] : activities}
                 onPlay={() => navigate("game")} onActivity={() => navigate("activity")}
-                onLevels={() => navigate("levels")} missions={daily.state} onDailyClaim={handleDailyClaim} gameTransfer={gameTransfer} onGameTransferDone={()=>setGameTransfer(null)} onTransferChange={setTransferring} onNotificationsSeen={daily.markSeen} />}</DashboardStates>
+                onLevels={() => navigate("levels")} missions={daily.state} onDailyClaim={handleDailyClaim} gameTransfer={gameTransfer} onGameTransferDone={() => {
+  setGameTransfer(null);
+  setTransferring(false);
+}} onTransferChange={setTransferring} onNotificationsSeen={daily.markSeen} />}</DashboardStates>
             )}
 
             {page === "activity" && (
