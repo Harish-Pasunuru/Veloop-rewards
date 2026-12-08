@@ -515,3 +515,28 @@
     margin: 0;
   }
 }
+/* Phase 12.2 - Initial rendering optimization */
+
+.dashboard .top,
+.dashboard .intro,
+.dashboard > .heroGrid,
+.dashboard > .card,
+.dashboard > .activity {
+  animation: none;
+  opacity: 1;
+  translate: none;
+}
+
+/* Avoid continuous expensive paint animations */
+
+.dashboard .brand .logo,
+.dashboard .intro h1 {
+  animation: none;
+}
+
+@media (max-width: 768px) {
+  .dashboard::before,
+  .dashboard::after {
+    animation: none;
+  }
+}
