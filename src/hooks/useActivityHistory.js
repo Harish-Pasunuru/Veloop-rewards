@@ -1,8 +1,29 @@
-
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "veloop-demo-activity-v1";
 const MAX_ENTRIES = 100;
+
+// Prevent duplicate level milestones
+function removeDuplicateLevels(entries) {
+  const seenLevels = new Set();
+
+  return entries.filter((entry) => {
+    if (entry.type !== "level") return true;
+
+    const match = entry.title.match(
+      /^Level\s+(\d+)\s+Unlocked$/i
+    );
+
+    if (!match) return true;
+
+    const level = Number(match[1]);
+
+    if (seenLevels.has(level)) return false;
+
+    seenLevels.add(level);
+    return true;
+  });
+}
 
 function readActivities() {
   try {
@@ -10,14 +31,26 @@ function readActivities() {
       localStorage.getItem(STORAGE_KEY) || "[]"
     );
 
-    return Array.isArray(saved) ? saved.filter(entry => entry && typeof entry === "object" && typeof entry.createdAt === "string" && typeof entry.title === "string") : [];
+    if (!Array.isArray(saved)) return [];
+
+    const validEntries = saved.filter(
+      (entry) =>
+        entry &&
+        typeof entry === "object" &&
+        typeof entry.createdAt === "string" &&
+        typeof entry.title === "string"
+    );
+
+    return removeDuplicateLevels(validEntries)
+      .slice(0, MAX_ENTRIES);
   } catch {
     return [];
   }
 }
 
 export default function useActivityHistory() {
-  const [activities, setActivities] = useState(readActivities);
+  const [activities, setActivities] =
+    useState(readActivities);
 
   useEffect(() => {
     try {
@@ -35,12 +68,19 @@ export default function useActivityHistory() {
 
     const newEntries = entries.map((entry) => ({
       ...entry,
-      id: globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      id:
+        globalThis.crypto?.randomUUID?.() ??
+        `${Date.now()}-${Math.random()
+          .toString(36)
+          .slice(2)}`,
       createdAt: timestamp
     }));
 
     setActivities((previous) =>
-      [...newEntries, ...previous].slice(0, MAX_ENTRIES)
+      removeDuplicateLevels([
+        ...newEntries,
+        ...previous
+      ]).slice(0, MAX_ENTRIES)
     );
   };
 

@@ -540,3 +540,7 @@
     animation: none;
   }
 }
+.recommendation { margin-top: 12px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; color:#f6e6c8; }
+.recommendation strong {font-size:12px;}
+.dashboard .recommendation p {font-size:12px; flex:1 1 180px; line-height:1.4;}
+.recommendation .outline {min-height:34px; padding:5px 9px; font-size:11px;}

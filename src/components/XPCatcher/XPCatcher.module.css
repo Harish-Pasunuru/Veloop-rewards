@@ -373,3 +373,143 @@
     transition: none;
   }
 }
+
+/* FINAL VICTORY & ARCADE BORDER FIX */
+
+/* Prevent achievement badge overlapping text */
+.resultPage .emblemStage {
+  grid-template-rows: minmax(0, 1fr);
+  margin-bottom: 16px;
+}
+
+.resultPage .victoryHero img {
+  display: block;
+  min-height: 0;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.resultPage .victoryCopy {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+}
+
+/* Mobile victory screen */
+@media (max-width: 768px) {
+  .resultPage .emblemStage {
+    width: min(80%, 220px);
+    height: clamp(120px, 42vw, 180px);
+    margin: 8px auto 16px;
+  }
+
+  .resultPage .victoryHero {
+    gap: 10px;
+    padding: 16px 10px;
+  }
+
+  .resultPage .victoryCopy h2 {
+    margin: 8px 0;
+    line-height: 1.3;
+  }
+}
+
+/* Separate decorative arcade corners */
+.startPage .panel::after {
+  inset: 18px;
+  border-radius: 0;
+  background-size:
+    24px 2px, 2px 24px,
+    24px 2px, 2px 24px,
+    24px 2px, 2px 24px,
+    24px 2px, 2px 24px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .startPage .panel::after {
+    inset: 12px;
+  }
+}
+/* =========================================
+   VELOOP FINAL PREMIUM DESKTOP ENTRANCE
+   Preserve artwork geometry and animation
+========================================= */
+@media (min-width: 769px) {
+  .startPage {
+    max-width: 1120px;
+    padding: 8px 12px 24px;
+    gap: 12px;
+  }
+  .startPage .header { padding: 10px 16px; }
+  .startPage .panel {
+    min-height: 0;
+    padding: 20px 36px 24px;
+    gap: 12px;
+    border-radius: 28px;
+    flex-shrink: 0;
+  }
+  .startPage .art {
+    width: min(100%, 340px);
+    height: 210px;
+    min-height: 210px;
+    max-height: none;
+    padding-top: 12px;
+    flex-shrink: 0;
+  }
+  .startPage .art svg {
+    height: 65%;
+    width: auto;
+    left: 50%;
+    bottom: 4%;
+  }
+  .startPage .art > .item { width: 48px; flex-shrink: 0; }
+  .startPage .panel h2 {
+    font-size: clamp(32px, 3.5vw, 44px);
+    line-height: 1.15;
+    margin: 0;
+  }
+  .startPage .panel p { font-size: 14px; line-height: 1.45; }
+  .startPage .legend > div { padding: 10px 6px; gap: 5px; }
+  .startPage .legend .item { width: 40px; }
+  .startPage .legend strong { font-size: 24px; }
+  .startPage .panel button { min-height: 50px; flex-shrink: 0; }
+  .startPage .panel::after {
+    inset: 20px;
+    border-radius: 0;
+    opacity: .85;
+    pointer-events: none;
+  }
+  .startPage .note { margin-top: 2px; }
+}
+/* Short desktops: reduce spacing only, never artwork size. */
+@media (min-width: 769px) and (max-height: 750px) {
+  .startPage .panel { padding-block: 14px 18px; gap: 9px; }
+  .startPage .legend > div { padding-block: 8px; }
+}
+
+/* Targeted viewport and victory spacing correction */
+@media (min-width: 769px) {
+  .startPage { padding-block: 4px 8px; gap: 8px; }
+  .startPage .header { padding-block: 6px; }
+  .startPage .panel { padding-block: 10px 14px; gap: 7px; }
+  .startPage .art { height: 210px; min-height: 210px; box-sizing: border-box; }
+  .startPage .panel h2 { font-size: clamp(28px, 3vw, 36px); }
+  .startPage .panel p { font-size: 13px; line-height: 1.35; }
+  .startPage .eyebrow { padding-block: 4px; }
+  .startPage .legend > div { padding-block: 7px; gap: 3px; }
+  .startPage .legend .item { width: 34px; }
+  .startPage .legend strong { font-size: 21px; }
+  .startPage .panel button { min-height: 46px; }
+  .startPage .panel::after { inset: 14px; }
+  .startPage .note { margin: 0; }
+}
+@media (max-width: 768px) {
+  .resultPage .victoryHero { gap: 5px; align-content: start; padding: 12px 10px; }
+  .resultPage .emblemStage { width: min(80%, 220px); height: auto; aspect-ratio: 240 / 190; margin: 2px auto 0; }
+  .resultPage .victoryHero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .resultPage .victoryCopy { margin: 0; display: grid; justify-items: center; gap: 4px; }
+  .resultPage .victoryCopy h2, .resultPage .victoryCopy p { margin: 0; }
+}

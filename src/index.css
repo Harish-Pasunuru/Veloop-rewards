@@ -726,3 +726,20 @@ button:focus-visible {outline:3px solid #ffe4a0;outline-offset:3px}
 body {
   background-color: #161827 !important;
 }
+/* Assignment-required base background; retain decorative dashboard layers. */
+html, body { background-color: #161827; }
+/* VELOOP — Assignment Background Compliance */
+
+:root {
+  --bg: #161827;
+}
+
+html,
+body,
+#root {
+  background-color: #161827 !important;
+}
+
+.app-shell {
+  background-color: #161827 !important;
+}

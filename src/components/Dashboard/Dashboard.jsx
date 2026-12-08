@@ -17,6 +17,7 @@ import {
   LockKeyhole,
   Info,
 } from "lucide-react";
+import { cooldownLabel, remaining } from "../../utils/earning";
 import { MISSIONS } from "../../data/missions";
 import DailyCheckIn from "../DailyCheckIn/DailyCheckIn";
 import LevelBadge from "../LevelBadge/LevelBadge";
@@ -37,11 +38,18 @@ export default function Dashboard({
   onLevels,
   missions,
   onDailyClaim,
+  watchUntil, onWatch, onRefer,
   onTransferChange,
   onNotificationsSeen,
   gameTransfer,
   onGameTransferDone,
 }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
+  const dailyDone = MISSIONS.every(m => missions.claimed.includes(m.id));
+  const midnight = new Date(now); midnight.setHours(24,0,0,0);
+  const dailyUntil = missions.cooldownUntil || midnight.getTime();
+  const watchLocked = remaining(watchUntil, now) > 0;
   const [previewLevel, setPreviewLevel] = useState(null);
   const [missionsOpen, setMissionsOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -666,52 +674,20 @@ export default function Dashboard({
             Coming Soon.
           </p>
           <div className={s.earn}>
-            {dashboardData.activities.map((a) => {
-              const active =
-                a.title === "XP Catcher" || a.title === "Daily Tasks";
-              return (
-                <button
-                  key={a.id}
-                  className={s.earnCard}
-                  aria-label={
-                    a.title === "Daily Tasks"
-                      ? `Daily Tasks, ${claimableRewards.length} rewards ready to claim`
-                      : undefined
-                  }
-                  disabled={!active}
-                  onClick={
-                    active
-                      ? a.title === "Daily Tasks"
-                        ? () => setMissionsOpen(true)
-                        : onPlay
-                      : undefined
-                  }
-                >
-                  <span className={s.earnIcon}>
-                    <RewardArt kind={a.icon} />
-                  </span>
-                  <strong>{a.title}</strong>
-                  <small>
-                    {active
-                      ? a.title === "Daily Tasks"
-                        ? "View missions"
-                        : "Play now"
-                      : "Coming soon"}
-                  </small>
-                  {a.title === "Daily Tasks" && claimableRewards.length > 0 ? (
-                    <span
-                      key={claimableRewards.length}
-                      className={s.dailyPending}
-                      aria-hidden="true"
-                    >
-                      {claimableRewards.length}
-                    </span>
-                  ) : (
-                    active && <ArrowRight size={16} />
-                  )}
-                </button>
-              );
+            {dashboardData.activities.map(a => {
+              const daily = a.title === "Daily Tasks", watch = a.title === "Watch & Earn", refer = a.title === "Refer & Earn", game = a.title === "XP Catcher";
+              const active = game || refer || (daily && !dailyDone) || (watch && !watchLocked);
+              const label = daily ? dailyDone ? cooldownLabel(dailyUntil, now) : "View missions · up to 65 XP" : watch ? watchLocked ? cooldownLabel(watchUntil, now) : "+15 XP · demo" : refer ? "+50 XP · demo invite" : game ? "Play now" : "Coming soon";
+              return <button type="button" key={a.id} className={s.earnCard} disabled={!active} onClick={daily ? () => setMissionsOpen(true) : watch ? () => { onWatch(); rewardChime({startDelay:0.12}); } : refer ? () => { onRefer(); rewardChime({startDelay:0.12}); } : game ? onPlay : undefined}>
+                <span className={s.earnIcon}><RewardArt kind={a.icon}/></span><strong>{a.title}</strong><small>{label}</small>
+                {daily && claimableRewards.length > 0 ? <span className={s.dailyPending} aria-hidden="true">{claimableRewards.length}</span> : active && <ArrowRight size={16}/>}
+              </button>;
             })}
+          </div>
+          <div className={s.recommendation}>
+            <strong>Recommended for you</strong>
+            <p>{levelInfo.isMaxLevel ? "Explore your completed milestones." : `You're ${fmt(levelInfo.remainingXP)} XP away from ${levelInfo.next.name}. ${claimableRewards.length ? "Claim your ready daily missions." : !watchLocked ? "Try Watch & Earn for 15 demo XP." : "Play XP Catcher to keep progressing."}`}</p>
+            <button className={s.outline} onClick={levelInfo.isMaxLevel ? onLevels : claimableRewards.length ? () => setMissionsOpen(true) : !watchLocked ? onWatch : onPlay}>{levelInfo.isMaxLevel ? "View levels" : claimableRewards.length ? "View missions" : !watchLocked ? "Watch & Earn (demo)" : "Play challenge"} <ArrowRight size={16}/></button>
           </div>
         </section>
       </div>

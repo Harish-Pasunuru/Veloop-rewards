@@ -4,7 +4,7 @@ import {
   Gamepad2,
   Trophy,
   Clock3,
-  Sparkles, LayoutGrid, Target, ArrowRight, Zap
+  Sparkles, LayoutGrid, Target, ArrowRight, Zap, Play, Users
 } from "lucide-react";
 import styles from "./RecentActivity.module.css";
 
@@ -14,7 +14,7 @@ export default function RecentActivity({ activities, full = false, onEarn }) {
   const icons = {
     game: Gamepad2,
     level: Trophy,
-    bonus: Sparkles
+    bonus: Sparkles, watch: Play, referral: Users
   };
 
   const filters = [["all","All",LayoutGrid],["game","Games",Gamepad2],["bonus","Missions",Target],["level","Levels",Trophy]];
@@ -77,7 +77,7 @@ export default function RecentActivity({ activities, full = false, onEarn }) {
                 </div>
 
                 <div className={styles.details}>
-                  <span className={styles.category}>{activity.type === "game" ? "Game reward" : activity.type === "bonus" ? "Daily mission" : activity.type === "level" ? "Level milestone" : "XP activity"}</span>
+                  <span className={styles.category}>{activity.type === "game" ? "Game reward" : activity.type === "bonus" ? "Daily mission" : activity.type === "level" ? "Level milestone" : activity.type === "watch" ? "Watch & Earn" : activity.type === "referral" ? "Refer & Earn" : "XP activity"}</span>
                   <h3>{activity.title}</h3>
                   <p>{activity.description}</p>
                   <small>{formatDate(activity.createdAt)}</small>
