@@ -15,6 +15,7 @@ import "./App.module.css";
 import "./phase2.css";
 import "./phase5.css";
 import "./navigation.css";
+import useDailySpin from "./hooks/useDailySpin";
 
 const LevelUpModal = lazy(() => import("./components/LevelUpModal/LevelUpModal"));
 const XPCatcher = lazy(() => import("./components/XPCatcher/XPCatcher"));
@@ -47,6 +48,7 @@ export default function App() {
   useEffect(() => { latestXP.current = totalXP; }, [totalXP]);
   const { activities, addActivities, clearActivities } = useActivityHistory();
   const daily = useDailyMissions();
+  const dailySpin = useDailySpin();
   const [watchUntil, setWatchUntil] = useState(readWatch);
   const watchRef = useRef(watchUntil);
 
@@ -109,10 +111,22 @@ export default function App() {
     awardXP(mission.xp, "bonus", mission.title, mission.id);
     return true;
   };
+ const handleDailySpin = (amount) => {
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    return false;
+  }
+
+  if (!dailySpin.claim(amount)) return false;
+
+  awardXP(amount, "bonus", "Daily Spin Reward");
+
+  return true;
+};
   const resetDemo = () => {
     if (!window.confirm("Reset all demo XP, missions, activity and claimed rewards?")) return;
     resetLevelRewards();
     daily.reset();
+    dailySpin.reset();
     try { localStorage.removeItem(WATCH_KEY); } catch { /* Continue resetting in-memory state. */ }
     watchRef.current = 0;
     setWatchUntil(0);
@@ -137,16 +151,34 @@ export default function App() {
               {page === "dashboard" && (
                 <DashboardStates>
                   {empty => (
-                    <Dashboard levelInfo={levelInfo} activities={empty ? [] : activities}
-                      onPlay={() => navigate("game")} onActivity={() => navigate("activity")}
-                      onLevels={() => navigate("levels")} missions={daily.state}
-                      watchUntil={watchUntil} onWatch={handleWatch} onRefer={handleRefer}
-                      onDailyClaim={handleDailyClaim} gameTransfer={gameTransfer}
-                      onGameTransferDone={() => { setGameTransfer(null); setTransferring(false); }}
-                      onTransferChange={setTransferring} onNotificationsSeen={daily.markSeen} />
-                  )}
-                </DashboardStates>
-              )}
+                 
+<Dashboard
+  levelInfo={levelInfo}
+  activities={empty ? [] : activities}
+  onPlay={() => navigate("game")}
+  onActivity={() => navigate("activity")}
+  onLevels={() => navigate("levels")}
+  missions={daily.state}
+  watchUntil={watchUntil}
+  onWatch={handleWatch}
+  onRefer={handleRefer}
+  onDailyClaim={handleDailyClaim}
+  gameTransfer={gameTransfer}
+  onGameTransferDone={() => {
+    setGameTransfer(null);
+    setTransferring(false);
+  }}
+  onTransferChange={setTransferring}
+  onNotificationsSeen={daily.markSeen}
+  spinClaimed={dailySpin.claimed}
+  onDailySpin={handleDailySpin}
+/>
+)}
+</DashboardStates>
+)}
+
+             
+              
               {page === "activity" && <RecentActivity activities={activities} full onEarn={() => navigate("game")} />}
               {page === "levels" && <LevelRoadmap currentLevel={levelInfo.current.level} totalXP={totalXP} overview={true} />}
               {new URLSearchParams(window.location.search).has("demo") && (

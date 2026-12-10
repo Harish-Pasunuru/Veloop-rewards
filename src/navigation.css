@@ -636,3 +636,95 @@ and (max-width: 768px) {
 /* =========================================
    END — VELOOP PREMIUM NAVIGATION SYSTEM
    ========================================= */
+
+/* =========================================
+   PREMIUM COMPACT NAVIGATION
+   Remove full-width dark background layer
+========================================= */
+
+.nav-shell .nav-dock {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+
+  padding: 5px 12px
+    calc(6px + env(safe-area-inset-bottom, 0px));
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Remove decorative dock background */
+
+.nav-shell .nav-dock::before,
+.nav-shell .nav-dock::after {
+  display: none !important;
+}
+
+/* Compact premium navigation bar */
+
+.nav-dock .bottom-nav {
+  position: relative;
+  bottom: auto;
+  margin: 0 auto;
+
+  width: min(100%, 760px);
+  padding: 5px;
+  gap: 4px;
+
+  background: rgba(32, 37, 54, 0.96);
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  border-radius: 20px;
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Compact navigation buttons */
+
+.nav-dock .nav-item {
+  min-height: 44px;
+  padding: 5px 8px;
+  gap: 3px;
+  border-radius: 12px;
+}
+
+.nav-dock .nav-item svg {
+  width: 19px;
+  height: 19px;
+}
+
+.nav-dock .nav-item span {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* Mobile screen fitting */
+
+@media (max-width: 768px) {
+  .nav-shell .nav-dock {
+    padding: 4px 8px
+      calc(5px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .nav-dock .bottom-nav {
+    width: 100%;
+    border-radius: 16px;
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .nav-dock .nav-item {
+    padding: 5px 3px;
+    min-width: 0;
+  }
+
+  .nav-dock .nav-item span {
+    font-size: 10px;
+  }
+}

@@ -26,6 +26,7 @@ import RecentActivity from "../RecentActivity/RecentActivity";
 import { dashboardData } from "../../data/dashboardData";
 import s from "./Dashboard.module.css";
 import RewardArt from "./RewardArt";
+import DailySpin from "../DailySpin/DailySpin";
 const LevelUpModal = lazy(
   () => import("../LevelUpModal/LevelUpModal")
 );
@@ -43,11 +44,13 @@ export default function Dashboard({
   onNotificationsSeen,
   gameTransfer,
   onGameTransferDone,
+  spinClaimed,
+  onDailySpin,
 }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);
   const dailyDone = MISSIONS.every(m => missions.claimed.includes(m.id));
-  const midnight = new Date(now); midnight.setHours(24,0,0,0);
+  const midnight = new Date(now); midnight.setHours(24, 0, 0, 0);
   const dailyUntil = missions.cooldownUntil || midnight.getTime();
   const watchLocked = remaining(watchUntil, now) > 0;
   const [previewLevel, setPreviewLevel] = useState(null);
@@ -186,12 +189,12 @@ export default function Dashboard({
         layer.setAttribute("aria-hidden", "true");
         document.body.append(layer);
         const x = Math.max(
-            24,
-            Math.min(
-              window.innerWidth - 24,
-              rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
-            ),
+          24,
+          Math.min(
+            window.innerWidth - 24,
+            rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
           ),
+        ),
           y = Math.max(
             24,
             Math.min(
@@ -360,6 +363,24 @@ export default function Dashboard({
                   <strong>Notifications</strong>
                   <small>{visibleNotifications.length} notifications</small>
                 </div>
+                {!spinClaimed && (
+                  <button
+                    type="button"
+                    className={s.notificationItem}
+                    onClick={openDailySpin}
+                  >
+                    <span className={s.notificationIcon}>
+                      <Zap size={17} />
+                    </span>
+
+                    <span>
+                      <strong>Your Daily Spin</strong>
+                      <small>View daily spin section</small>
+                    </span>
+
+                    <ArrowRight size={16} />
+                  </button>
+                )}
                 {visibleNotifications.length ? (
                   visibleNotifications.map((m) => (
                     <button
@@ -403,7 +424,7 @@ export default function Dashboard({
           <p>Level up your journey and unlock exciting rewards every day.</p>
         </div>
         <span className={s.demo}>DEMO EXPERIENCE</span>
-       
+
       </div>
       <div className={s.heroGrid}>
         <section
@@ -647,20 +668,29 @@ export default function Dashboard({
               <RewardArt kind={kind} />
               <div>
                 <small>{label}</small>
-               <strong
-  key={`${label}-${value}`}
-  className={s.boostValue}
-  aria-live="polite"
-  aria-atomic="true"
->
-  {value}
-</strong>
+                <strong
+                  key={`${label}-${value}`}
+                  className={s.boostValue}
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {value}
+                </strong>
               </div>
             </div>
           ))}
         </div>
       </section>
-      <LevelRoadmap currentLevel={current.level} totalXP={totalXP} />
+      {!spinClaimed && (
+        <DailySpin
+          claimed={spinClaimed}
+          onClaim={onDailySpin}
+        />
+      )}
+      <LevelRoadmap
+        currentLevel={current.level}
+        totalXP={totalXP}
+      />
       <div className={s.heroGrid}>
         <section className={`${s.card} ${s.arcade}`}>
           <span className={s.kicker}>PLAY & EARN</span>
@@ -701,16 +731,16 @@ export default function Dashboard({
               const daily = a.title === "Daily Tasks", watch = a.title === "Watch & Earn", refer = a.title === "Refer & Earn", game = a.title === "XP Catcher";
               const active = game || refer || (daily && !dailyDone) || (watch && !watchLocked);
               const label = daily ? dailyDone ? cooldownLabel(dailyUntil, now) : "View missions · up to 65 XP" : watch ? watchLocked ? cooldownLabel(watchUntil, now) : "+15 XP · demo" : refer ? "+50 XP · demo invite" : game ? "Play now" : "Coming soon";
-              return <button type="button" key={a.id} className={s.earnCard} data-tone={daily ? "tasks" : watch ? "watch" : refer ? "referral" : game ? "xp" : "soon"} data-cooldown={(daily && dailyDone) || (watch && watchLocked) ? "true" : undefined} disabled={!active} onClick={daily ? () => setMissionsOpen(true) : watch ? () => { onWatch(); rewardChime({startDelay:0.12}); } : refer ? () => { onRefer(); rewardChime({startDelay:0.12}); } : game ? onPlay : undefined}>
-                <span className={s.earnIcon}><RewardArt kind={a.icon}/></span><strong>{a.title}</strong><small>{label}</small>
-                {daily && claimableRewards.length > 0 ? <span className={s.dailyPending} aria-hidden="true">{claimableRewards.length}</span> : active && <ArrowRight size={16}/>}
+              return <button type="button" key={a.id} className={s.earnCard} data-tone={daily ? "tasks" : watch ? "watch" : refer ? "referral" : game ? "xp" : "soon"} data-cooldown={(daily && dailyDone) || (watch && watchLocked) ? "true" : undefined} disabled={!active} onClick={daily ? () => setMissionsOpen(true) : watch ? () => { onWatch(); rewardChime({ startDelay: 0.12 }); } : refer ? () => { onRefer(); rewardChime({ startDelay: 0.12 }); } : game ? onPlay : undefined}>
+                <span className={s.earnIcon}><RewardArt kind={a.icon} /></span><strong>{a.title}</strong><small>{label}</small>
+                {daily && claimableRewards.length > 0 ? <span className={s.dailyPending} aria-hidden="true">{claimableRewards.length}</span> : active && <ArrowRight size={16} />}
               </button>;
             })}
           </div>
           <div className={s.recommendation}>
             <strong>Recommended for you</strong>
             <p>{levelInfo.isMaxLevel ? "Explore your completed milestones." : `You're ${fmt(levelInfo.remainingXP)} XP away from ${levelInfo.next.name}. ${claimableRewards.length ? "Claim your ready daily missions." : !watchLocked ? "Try Watch & Earn for 15 demo XP." : "Play XP Catcher to keep progressing."}`}</p>
-            <button className={s.outline} onClick={levelInfo.isMaxLevel ? onLevels : claimableRewards.length ? () => setMissionsOpen(true) : !watchLocked ? onWatch : onPlay}>{levelInfo.isMaxLevel ? "View levels" : claimableRewards.length ? "View missions" : !watchLocked ? "Watch & Earn (demo)" : "Play challenge"} <ArrowRight size={16}/></button>
+            <button className={s.outline} onClick={levelInfo.isMaxLevel ? onLevels : claimableRewards.length ? () => setMissionsOpen(true) : !watchLocked ? onWatch : onPlay}>{levelInfo.isMaxLevel ? "View levels" : claimableRewards.length ? "View missions" : !watchLocked ? "Watch & Earn (demo)" : "Play challenge"} <ArrowRight size={16} /></button>
           </div>
         </section>
       </div>
@@ -720,14 +750,14 @@ export default function Dashboard({
           View all activity <ArrowRight size={16} />
         </button>
       </div>
-     {import.meta.env.DEV && previewLevel && (
-  <Suspense fallback={null}>
-    <LevelUpModal
-      level={previewLevel}
-      onClose={() => setPreviewLevel(null)}
-    />
-  </Suspense>
-)}
+      {import.meta.env.DEV && previewLevel && (
+        <Suspense fallback={null}>
+          <LevelUpModal
+            level={previewLevel}
+            onClose={() => setPreviewLevel(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
