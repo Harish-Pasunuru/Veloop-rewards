@@ -1,20 +1,32 @@
+
 /* =========================================
    VELOOP — PREMIUM NAVIGATION SYSTEM
+   PHASE 13.2 — ZERO OVERLAP NAVIGATION
    ========================================= */
 
-/* Main viewport */
+/* Main application viewport */
 
 .app-shell.nav-shell {
   position: relative;
   box-sizing: border-box;
+
+  width: 100%;
   height: 100vh;
   height: 100dvh;
+
   min-height: 0 !important;
+  min-width: 0;
+
   display: grid !important;
-  grid-template-rows: minmax(0, 1fr) !important;
+
+  grid-template-rows:
+    minmax(0, 1fr) auto !important;
+
   padding: 0 !important;
   overflow: hidden !important;
 }
+
+/* Premium application background */
 
 .app-shell.nav-shell:not(.nav-game) {
   background:
@@ -28,26 +40,40 @@
       #4b326b30,
       transparent 48%
     ),
-    #141925;
+    #161827;
 
   color: #eef1f9;
 }
 
-/* Dashboard scrolling area */
+/* =========================================
+   INDEPENDENT DASHBOARD SCROLLING
+   ========================================= */
 
 .nav-scroll-area {
   box-sizing: border-box;
+
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
   min-height: 0;
   min-width: 0;
-  height: 100%;
+
   overflow-y: auto;
   overflow-x: hidden;
+
   overscroll-behavior-y: contain;
 
-  padding: 24px clamp(12px, 3vw, 36px) 110px;
+  padding:
+    24px
+    clamp(12px, 3vw, 36px)
+    24px;
+
+  scroll-padding-bottom: 24px;
 
   scrollbar-gutter: stable;
-  scrollbar-color: #53617c #141925;
+  scrollbar-color: #53617c #161827;
   scrollbar-width: thin;
 }
 
@@ -62,26 +88,35 @@
 }
 
 /* =========================================
-   FLOATING NAVIGATION CONTAINER
+   ZERO OVERLAP NAVIGATION CONTAINER
    ========================================= */
 
-.nav-shell:not(.nav-game) .nav-dock {
-  position: absolute !important;
+.nav-shell:not(.nav-game) .nav-dock,
+.nav-shell:not(.nav-game)
+.nav-dock.dock-hidden:not(:focus-within) {
+
+  grid-row: 2;
+
+  position: relative !important;
 
   top: auto !important;
-  bottom: 10px !important;
-  left: 0 !important;
-  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
 
   width: 100%;
+  height: auto;
   min-width: 0;
+
   box-sizing: border-box;
 
   display: flex !important;
   justify-content: center;
   align-items: center;
 
-  padding: 0 12px;
+  flex-shrink: 0;
+
+  padding: 8px 12px 10px !important;
   margin: 0 !important;
 
   background: transparent !important;
@@ -89,54 +124,42 @@
   box-shadow: none !important;
 
   z-index: 100;
-  pointer-events: none;
+
+  pointer-events: auto !important;
 
   visibility: visible !important;
   opacity: 1 !important;
 
-  transform: translate3d(0, 0, 0);
+  transform: none !important;
+  translate: none !important;
 
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-
-  will-change: transform;
+  transition: none !important;
   animation: none !important;
 }
 
-/* Smooth downward movement */
+/* Remove unwanted full-width background layers */
 
-.nav-shell:not(.nav-game)
-.nav-dock.dock-hidden:not(:focus-within) {
-  transform: translate3d(
-    0,
-    calc(100% + 40px),
-    0
-  );
-
-  pointer-events: none;
-}
-
-/* Keep navigation mounted during animation */
-
-.nav-dock .signature-dock {
-  pointer-events: auto;
-}
-
-.nav-dock.dock-hidden:not(:focus-within)
-.signature-dock {
-  pointer-events: none;
+.nav-shell:not(.nav-game) .nav-dock::before,
+.nav-shell:not(.nav-game) .nav-dock::after {
+  content: none !important;
+  display: none !important;
 }
 
 /* =========================================
    PREMIUM SIGNATURE DOCK
    ========================================= */
 
-.nav-dock .signature-dock {
-  position: relative;
-  inset: auto;
-  transform: none;
+.nav-dock .signature-dock,
+.nav-dock.dock-hidden:not(:focus-within)
+.signature-dock {
+
+  position: relative !important;
+  inset: auto !important;
+
+  transform: none !important;
 
   box-sizing: border-box;
+
   display: grid;
 
   grid-template-columns:
@@ -158,47 +181,70 @@
     #171d2cf5
   );
 
-  box-shadow: 0 8px 30px #05071166;
+  box-shadow:
+    inset 0 1px 0 #ffffff0c,
+    0 4px 16px #05071133;
 
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+
+  pointer-events: auto !important;
+
+  animation: none !important;
 }
 
-/* Navigation tabs */
+/* =========================================
+   NAVIGATION TABS
+   ========================================= */
 
 .signature-dock .dock-tab {
   appearance: none;
+
   position: relative;
 
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
   gap: 4px;
+
   min-width: 0;
-  min-height: 44px;
+  min-height: 46px;
+
   padding: 5px 2px;
 
   background: transparent;
+
   border: 1px solid transparent;
   border-radius: 12px;
 
   color: #bfc7d8;
 
-  font: 600 11px/1.25 system-ui, sans-serif;
+  font: 600 12px/1.3
+    Inter,
+    system-ui,
+    "Segoe UI",
+    sans-serif;
 
   cursor: pointer;
 
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+
   transition:
-    background 0.2s,
-    color 0.2s,
-    border-color 0.2s,
-    scale 0.15s,
-    box-shadow 0.2s;
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    scale 0.18s ease,
+    box-shadow 0.25s ease;
 }
 
-/* Active tab */
+/* =========================================
+   ACTIVE NAVIGATION TAB
+   ========================================= */
 
 .nav-dock .signature-dock .dock-tab.active {
   background: linear-gradient(
@@ -207,19 +253,28 @@
     #34313e
   );
 
-  border-color: #e8c78355;
+  border-color: #e8c78366;
+
   color: #ffe0a0;
+
+  box-shadow:
+    inset 0 1px 0 #ffe0a018,
+    0 0 12px #e9b64b0d;
 }
+
+/* Animated gold active indicator */
 
 .signature-dock .dock-tab.active::after {
   content: "";
+
   position: absolute;
-  bottom: 1px;
+  bottom: 2px;
 
   width: 22px;
   height: 2px;
 
-  border-radius: 2px;
+  border-radius: 4px;
+
   background: #f5ce7c;
 
   box-shadow: 0 0 8px #e9bb64;
@@ -240,31 +295,45 @@
   }
 }
 
-/* Navigation icons */
+/* =========================================
+   NAVIGATION ICONS
+   ========================================= */
 
 .signature-dock .dock-tab svg {
+  flex-shrink: 0;
+
   transition:
-    translate 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter 0.22s;
+    translate 0.22s
+      cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.22s ease;
 }
 
 .signature-dock .dock-tab.active svg {
-  filter: drop-shadow(0 0 5px #f5ce7c88);
+  filter: drop-shadow(
+    0 0 5px #f5ce7c88
+  );
 }
 
-/* Disabled tabs */
+/* Disabled navigation tabs */
 
 .signature-dock .dock-tab:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Premium hover interactions */
+/* =========================================
+   PREMIUM HOVER INTERACTIONS
+   ========================================= */
 
 @media (hover: hover) and (pointer: fine) {
-  .signature-dock .dock-tab:not(:disabled):hover {
+
+  .signature-dock
+  .dock-tab:not(:disabled):hover {
+
     background: #e8bd6b18;
+
     color: #ffe2a0;
+
     border-color: #e8bd6b40;
 
     box-shadow:
@@ -272,16 +341,31 @@
       0 3px 12px #e8bd6b18;
   }
 
-  .signature-dock .dock-tab:not(:disabled):hover svg {
+  .signature-dock
+  .dock-tab:not(:disabled):hover svg {
+
     translate: 0 -3px;
   }
 }
 
-/* Keyboard accessibility */
+/* Premium tap feedback */
 
-.signature-dock .dock-tab:focus-visible {
-  outline: 2px solid #ffe2a0;
-  outline-offset: 1px;
+.signature-dock
+.dock-tab:not(:disabled):active {
+
+  scale: 0.95;
+
+  background: #e8bd6b20;
+
+  border-color: #e8bd6b55;
+}
+
+/* =========================================
+   ACCESSIBILITY AND BUTTON FEEDBACK
+   ========================================= */
+
+.nav-shell:not(.nav-game) button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .nav-shell:not(.nav-game)
@@ -299,9 +383,19 @@ button:not(:disabled):not([aria-disabled="true"]):active {
   outline-offset: 3px;
 }
 
+.signature-dock .dock-tab:focus-visible {
+  outline: 2px solid #ffe2a0;
+  outline-offset: 1px;
+}
+
 /* =========================================
    GAME VIEWPORT — INDEPENDENT LAYOUT
    ========================================= */
+
+.app-shell.nav-shell.nav-game {
+  grid-template-rows:
+    minmax(0, 1fr) !important;
+}
 
 .nav-game .nav-scroll-area {
   padding:
@@ -314,6 +408,7 @@ button:not(:disabled):not([aria-disabled="true"]):active {
 .nav-game .dashboard-layout {
   width: 100%;
   max-width: 1120px !important;
+
   min-width: 0;
   min-height: 100%;
 
@@ -323,7 +418,7 @@ button:not(:disabled):not([aria-disabled="true"]):active {
 }
 
 /* =========================================
-   SECONDARY PAGE ANIMATIONS
+   SMOOTH SECONDARY PAGE TRANSITIONS
    ========================================= */
 
 @keyframes veloopPageReveal {
@@ -339,6 +434,7 @@ button:not(:disabled):not([aria-disabled="true"]):active {
 }
 
 @supports selector(:has(*)) {
+
   .nav-shell:has(
     .dock-tab[aria-label="Activity"].active
   ) .dashboard-layout,
@@ -346,7 +442,34 @@ button:not(:disabled):not([aria-disabled="true"]):active {
   .nav-shell:has(
     .dock-tab[aria-label="Levels"].active
   ) .dashboard-layout {
-    animation: veloopPageReveal 0.24s ease-out both;
+
+    animation:
+      veloopPageReveal 0.24s ease-out both;
+  }
+}
+
+/* =========================================
+   DESKTOP AND LAPTOP OPTIMIZATION
+   ========================================= */
+
+@media (min-width: 769px) {
+
+  .nav-shell:not(.nav-game) .nav-scroll-area {
+
+    padding-bottom: 24px !important;
+
+    scroll-padding-bottom: 24px;
+  }
+
+  .nav-shell:not(.nav-game) .nav-dock,
+  .nav-shell:not(.nav-game)
+  .nav-dock.dock-hidden:not(:focus-within) {
+
+    padding: 8px 12px 10px !important;
+  }
+
+  .nav-dock .signature-dock {
+    max-width: 740px;
   }
 }
 
@@ -355,13 +478,19 @@ button:not(:disabled):not([aria-disabled="true"]):active {
    ========================================= */
 
 @media (max-width: 768px) {
+
   html,
   body,
   #root {
+    height: 100vh !important;
     height: 100dvh !important;
+
     min-height: 0 !important;
+
     margin: 0 !important;
+
     overflow: hidden;
+
     background: #161827 !important;
   }
 
@@ -370,39 +499,53 @@ button:not(:disabled):not([aria-disabled="true"]):active {
   }
 
   .nav-shell:not(.nav-game) .nav-scroll-area {
+
     padding:
       14px
       clamp(8px, 2.5vw, 18px)
-      calc(95px + env(safe-area-inset-bottom, 0px));
+      20px;
 
     scrollbar-gutter: auto;
+
+    scroll-padding-bottom: 20px;
   }
 
-  .nav-shell:not(.nav-game) .nav-dock {
-    bottom: max(
-      6px,
-      env(safe-area-inset-bottom, 0px)
-    ) !important;
+  .nav-shell:not(.nav-game) .nav-dock,
+  .nav-shell:not(.nav-game)
+  .nav-dock.dock-hidden:not(:focus-within) {
 
-    padding: 0 8px;
+    padding:
+      6px
+      8px
+      calc(
+        8px + env(safe-area-inset-bottom, 0px)
+      ) !important;
   }
 
   .nav-dock .signature-dock {
     gap: 2px;
     padding: 3px;
+
     max-width: 100%;
   }
 
   .signature-dock .dock-tab {
+
     min-height: 48px;
+
     font-size: 11px;
+
     gap: 3px;
   }
 
   .nav-game .nav-scroll-area {
+
     padding:
-      8px 10px
-      calc(8px + env(safe-area-inset-bottom, 0px));
+      8px
+      10px
+      calc(
+        8px + env(safe-area-inset-bottom, 0px)
+      );
   }
 
   .nav-game .dashboard-layout {
@@ -411,31 +554,48 @@ button:not(:disabled):not([aria-disabled="true"]):active {
   }
 }
 
+/* =========================================
+   SMALL MOBILE SCREENS
+   ========================================= */
+
 @media (max-width: 480px) {
+
   .nav-dock .signature-dock {
     border-radius: 15px;
   }
 
   .signature-dock .dock-tab {
-    font-size: 10px;
+    font-size: 11px;
     min-height: 46px;
     border-radius: 10px;
   }
 
-  .dock-tab svg {
+  .signature-dock .dock-tab svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .signature-dock .dock-tab {
+
+    font-size: 10px;
+
+    padding-inline: 1px;
+  }
+
+  .signature-dock .dock-tab svg {
     width: 18px;
     height: 18px;
   }
 }
 
-@media (max-width: 360px) {
-  .signature-dock .dock-tab {
-    font-size: 10px;
-    padding-inline: 1px;
-  }
-}
+/* Small-height game screens */
 
-@media (max-height: 600px) and (max-width: 768px) {
+@media (max-height: 600px)
+and (max-width: 768px) {
+
   .nav-game .dashboard-layout {
     align-items: flex-start;
   }
@@ -446,51 +606,33 @@ button:not(:disabled):not([aria-disabled="true"]):active {
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .nav-shell *,
   .nav-shell *::before,
   .nav-shell *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 
-  .nav-shell:not(.nav-game) .nav-dock {
-    transition: none !important;
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
   }
 
   .nav-shell:not(.nav-game)
   button:not(:disabled):active {
+
     scale: 1;
   }
 
-  .signature-dock .dock-tab:not(:disabled):hover svg {
+  .signature-dock
+  .dock-tab:not(:disabled):hover svg {
+
     translate: none;
   }
 }
-/* VELOOP — Synchronized Navigation Entrance */
 
-.nav-shell:not(.nav-game) .nav-dock .signature-dock {
-  animation: veloopDockEntrance 0.8s
-    cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-}
-
-@keyframes veloopDockEntrance {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 100px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-shell:not(.nav-game) .nav-dock .signature-dock {
-    animation: none !important;
-  }
-}
+/* =========================================
+   END — VELOOP PREMIUM NAVIGATION SYSTEM
+   ========================================= */

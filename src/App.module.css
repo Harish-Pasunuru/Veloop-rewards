@@ -268,3 +268,131 @@
     padding: 12px 4px;
   }
 }
+
+/* ============================================
+   PHASE 14.6.3
+   VELOOP GLOBAL PREMIUM BUTTON INTERACTIONS
+   ============================================ */
+
+/* Global button transitions */
+
+:global(.app-shell) button:not(:disabled):not([aria-disabled="true"]) {
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform .24s cubic-bezier(.2,.8,.2,1),
+    background-color .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease,
+    color .25s ease,
+    filter .25s ease;
+}
+
+/* Smooth icon transitions */
+
+:global(.app-shell) button > svg {
+  transition:
+    transform .25s ease,
+    color .25s ease,
+    filter .25s ease;
+}
+
+
+/* ============================================
+   DESKTOP HOVER EFFECTS
+   ============================================ */
+
+@media (hover: hover) and (pointer: fine) {
+
+  :global(.app-shell) button:not(:disabled):not([aria-disabled="true"]):hover {
+
+    filter: brightness(1.12);
+
+    border-color: #f5c65f80;
+
+    box-shadow:
+      0 5px 16px #00000030,
+      0 0 14px #f5c65f20;
+
+    translate: 0 -2px;
+  }
+
+  /* Premium icon movement */
+
+  :global(.app-shell) button:not(:disabled):not([aria-disabled="true"]):hover > svg {
+
+    transform: scale(1.10);
+
+    filter: drop-shadow(0 0 5px #f5c65f40);
+  }
+}
+
+
+/* ============================================
+   MOBILE & DESKTOP PRESS FEEDBACK
+   ============================================ */
+
+:global(.app-shell) button:not(:disabled):not([aria-disabled="true"]):active {
+
+  scale: .97;
+
+  translate: 0 0;
+
+  filter: brightness(1.06);
+
+  transition-duration: .1s;
+
+  box-shadow:
+    inset 0 0 12px #f5c65f18;
+}
+
+
+/* ============================================
+   KEYBOARD ACCESSIBILITY
+   ============================================ */
+
+:global(.app-shell) button:focus-visible {
+
+  outline: 2px solid #ffe1a0;
+
+  outline-offset: 3px;
+}
+
+
+/* ============================================
+   DISABLED BUTTONS
+   ============================================ */
+
+:global(.app-shell) button:disabled,
+:global(.app-shell) button[aria-disabled="true"] {
+
+  cursor: not-allowed;
+
+  translate: none;
+
+  scale: 1;
+
+  filter: none;
+}
+
+
+/* ============================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  :global(.app-shell) button,
+  :global(.app-shell) button > svg {
+
+    transition: none !important;
+
+    transform: none !important;
+
+    translate: none !important;
+
+    scale: 1 !important;
+  }
+}

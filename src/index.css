@@ -743,3 +743,129 @@ body,
 .app-shell {
   background-color: #161827 !important;
 }
+/* =========================================
+   VELOOP — PREMIUM MOBILE TOUCH EXPERIENCE
+   ========================================= */
+
+/* Remove default browser tap highlight */
+html,
+body,
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Prevent unwanted blue selection on controls */
+button,
+a,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Premium keyboard focus */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #f5c45e;
+  outline-offset: 3px;
+}
+
+/* Smooth mobile press feedback */
+@media (hover: none) and (pointer: coarse) {
+  button:not(:disabled):active,
+  a:active,
+  [role="button"]:active {
+    filter: brightness(1.08);
+  }
+}
+/* =========================================
+   VELOOP — PREMIUM MOBILE TYPOGRAPHY
+   ========================================= */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 767px) {
+
+  .section-title {
+    font-size: 20px !important;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+  }
+
+  .section-description {
+    font-size: 14px !important;
+    line-height: 1.6;
+    color: #c1c7d8 !important;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+  }
+
+  .hero-copy p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #c1c7d8;
+  }
+
+  .earn-card,
+  .boost-card {
+    line-height: 1.5;
+  }
+
+  .earn-card strong,
+  .boost-card strong {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .earn-card p,
+  .boost-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .premium-action {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .xp-details {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .nav-item {
+    font-size: 11px !important;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+  }
+
+  .hero-progress-bottom {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .reward-preview strong {
+    font-size: 20px;
+  }
+
+}

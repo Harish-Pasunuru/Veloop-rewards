@@ -544,3 +544,280 @@
 .recommendation strong {font-size:12px;}
 .dashboard .recommendation p {font-size:12px; flex:1 1 180px; line-height:1.4;}
 .recommendation .outline {min-height:34px; padding:5px 9px; font-size:11px;}
+
+/* Phase 13: mobile layout rhythm and readable touch targets */
+@media(max-width:768px){
+ .dashboard{width:100%;min-width:0;gap:16px}
+ .dashboard>*{min-width:0;max-width:100%}
+ .dashboard .heroGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .dashboard .card{padding:14px;min-width:0}
+ .dashboard .earn{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dashboard .earnCard{min-height:112px;padding:10px 6px}
+ .dashboard .earnCard strong,.dashboard .earnCard small,.dashboard .stat small{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+ .dashboard .stat{min-width:0;padding:10px 4px}
+ .dashboard .recommendation p{font-size:13px;line-height:1.5}
+ .dashboard .recommendation .outline{min-height:44px}
+}
+
+/* =========================================
+   PHASE 14.3 — PROGRESS ACCURACY & CLARITY
+   ========================================= */
+
+.dashboard .progressExplanation {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #bfc9df;
+  text-align: center;
+  margin: 8px 0 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard .signatureJourneyTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.dashboard .signatureJourneyTitle svg {
+  flex-shrink: 0;
+}
+
+.dashboard .progressPercent {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard .crystalHeader > div {
+  min-width: 0;
+}
+
+.dashboard .crystalHeader strong,
+.dashboard .crystalHeader small {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .dashboard .progressExplanation {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .dashboard .signatureJourneyTitle {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   PHASE 14.6.1
+   PREMIUM EARNING CARD INTERACTIONS
+   ========================================= */
+
+.dashboard .earnCard:not(:disabled) {
+  cursor: pointer;
+  touch-action: manipulation;
+
+  transition:
+    transform .24s cubic-bezier(.2,.8,.2,1),
+    border-color .24s ease,
+    box-shadow .24s ease,
+    background-color .24s ease;
+}
+
+.dashboard .earnCard .earnIcon {
+  transition:
+    transform .3s ease,
+    filter .3s ease;
+}
+
+.dashboard .earnCard > svg {
+  transition: transform .24s ease;
+}
+
+/* Desktop hover */
+@media (hover: hover) and (pointer: fine) {
+
+  .dashboard .earnCard:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: #f5c65f;
+
+    box-shadow:
+      0 8px 20px #0005,
+      0 0 18px #e9b64b20,
+      inset 0 1px 0 #ffe1a025;
+  }
+
+  .dashboard .earnCard:not(:disabled):hover .earnIcon {
+    transform: translateY(-3px) scale(1.08);
+
+    filter:
+      drop-shadow(0 4px 12px #e9b64b45);
+  }
+
+  .dashboard .earnCard:not(:disabled):hover > svg {
+    transform: translateX(3px);
+    color: #ffe1a0;
+  }
+}
+
+/* Mobile and desktop press feedback */
+.dashboard .earnCard:not(:disabled):active {
+  transform: scale(.96);
+  border-color: #ffe1a0;
+
+  box-shadow:
+    inset 0 0 18px #e9b64b20,
+    0 0 8px #e9b64b15;
+
+  transition-duration: .1s;
+}
+
+.dashboard .earnCard:not(:disabled):active .earnIcon {
+  transform: scale(.94);
+}
+
+/* Prevent sticky hover on mobile */
+@media (hover: none) {
+
+  .dashboard .earnCard:not(:disabled):hover:not(:active) {
+    transform: none;
+  }
+
+  .dashboard .earnCard:not(:disabled):hover:not(:active) .earnIcon {
+    transform: none;
+  }
+}
+
+/* Keyboard accessibility */
+.dashboard .earnCard:focus-visible {
+  outline: 2px solid #ffe1a0;
+  outline-offset: 3px;
+}
+
+/* Disabled and cooldown cards */
+.dashboard .earnCard:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.dashboard .earnCard:disabled .earnIcon {
+  transform: none;
+}
+
+
+/* =========================================
+   TODAY'S BOOST — LIVE UPDATE FEEDBACK
+   ========================================= */
+
+.dashboard .stat {
+  position: relative;
+  min-width: 0;
+}
+
+.dashboard .stat .boostValue {
+  display: block;
+  font-variant-numeric: tabular-nums;
+
+  animation:
+    boostValueUpdate .65s
+    cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Smooth value highlight */
+@keyframes boostValueUpdate {
+
+  0% {
+    transform: scale(.94);
+    opacity: .7;
+    color: #ffe1a0;
+  }
+
+  35% {
+    transform: scale(1.06);
+    opacity: 1;
+    color: #fff1bd;
+
+    text-shadow:
+      0 0 14px #f5c65f90;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    text-shadow: none;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .dashboard .earnCard,
+  .dashboard .earnCard .earnIcon,
+  .dashboard .earnCard > svg {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .dashboard .stat .boostValue {
+    animation: none !important;
+  }
+}
+
+/* Phase 14.7 — typography and semantic text colors only */
+.dashboard { --v-white:#f8fafc; --v-gold:#ffe29a; --v-purple:#c4b5fd; --v-green:#6ee7b7; --v-blue:#7dd3fc; --v-orange:#fdba74; --v-silver:#cbd5e1; --v-muted:#a1acc0; color:var(--v-white); }
+.dashboard .brand {color:var(--v-white);font-weight:850;}
+.dashboard .brand small {color:var(--v-purple);font-size:clamp(9px,1vw,11px);letter-spacing:.08em;}
+.dashboard .intro h1 {color:var(--v-white);font-weight:800;letter-spacing:-.035em;}
+.dashboard .intro h1 em {color:var(--v-gold);font-style:normal;}
+@supports (background-clip:text) { .dashboard .intro h1 em {background:linear-gradient(105deg,#c4b5fd,#93c5fd 40%,#ffe29a 85%);background-clip:text;color:transparent;} }
+.dashboard .kicker,.dashboard .xpCaption {color:var(--v-purple);font-size:11px;letter-spacing:.09em;font-weight:750;}
+.dashboard .card h2 {color:var(--v-white);font-weight:800;}
+.dashboard .sectionHead h2 {color:var(--v-gold);letter-spacing:.035em;}
+.dashboard .intro p,.dashboard .card p,.dashboard .muted {color:var(--v-silver);line-height:1.5;}
+.dashboard .signatureLevel .rank {color:var(--v-blue);}
+.dashboard .signatureLevel .level h2,.dashboard .heroGrid>.vault h2 {color:var(--v-gold);font-weight:850;}
+.dashboard .signatureLevel .nextHint,.dashboard .vaultDetails p {color:var(--v-orange);}
+.dashboard .signatureJourneyTitle,.dashboard .progressExplanation {color:var(--v-blue);}
+.dashboard .progressLabel {color:var(--v-silver);}
+.dashboard .progressPercent,.dashboard .crystalHeader b {color:var(--v-gold);}
+.dashboard .vaultEyebrow,.dashboard .crystalHeader strong {color:var(--v-purple);}
+.dashboard .crystalHeader small,.dashboard .crystalFooter small,.dashboard .crystalStep small {color:var(--v-silver);}
+.dashboard .crystalReached small {color:var(--v-green);}
+.dashboard .crystalFooter strong {color:var(--v-orange);}
+.dashboard .crystalFooter b,.dashboard .vaultLink {color:var(--v-gold);}
+.dashboard .lock,.dashboard .demo {color:var(--v-muted);}
+.dashboard .xpArrivalMessage {color:var(--v-green);}
+.dashboard .stat small {color:var(--v-silver);font-size:12px;line-height:1.35;}
+.dashboard .stat[data-tone="xp"] {--tone:var(--v-gold);}
+.dashboard .stat[data-tone="tasks"] {--tone:var(--v-green);}
+.dashboard .stat[data-tone="trophy"] {--tone:var(--v-purple);}
+.dashboard .stat .boostValue {color:var(--tone,var(--v-gold));font-weight:800;}
+.dashboard .earnCard[data-tone="watch"] {--tone:var(--v-blue);}
+.dashboard .earnCard[data-tone="tasks"] {--tone:var(--v-green);}
+.dashboard .earnCard[data-tone="referral"] {--tone:var(--v-purple);}
+.dashboard .earnCard[data-tone="xp"] {--tone:var(--v-gold);}
+.dashboard .earnCard[data-tone="soon"] {--tone:var(--v-muted);}
+.dashboard .earnCard strong {color:var(--tone,var(--v-white));font-weight:750;line-height:1.35;}
+.dashboard .earnCard small {color:var(--v-gold);font-size:12px;line-height:1.4;}
+.dashboard .earnCard[data-cooldown="true"] small {color:var(--v-orange);}
+.dashboard .earnCard[data-tone="soon"] small {color:var(--v-muted);}
+.dashboard .arcade h2 {color:var(--v-purple);}
+.dashboard .arcadeStats strong {color:var(--v-gold);}
+.dashboard .arcadeStats div:first-child strong {color:var(--v-blue);}
+.dashboard .arcadeStats div:nth-child(2) strong {color:var(--v-green);}
+.dashboard .arcadeStats small {color:var(--v-silver);font-size:12px;}
+.dashboard .recommendation strong {color:var(--v-purple);}
+.dashboard .recommendation p {color:var(--v-silver);}
+.dashboard .notificationHeading strong {color:var(--v-purple);}
+.dashboard .notificationHeading small,.dashboard .notificationEmpty {color:var(--v-silver);}
+.dashboard .notificationItem strong {color:var(--v-green);}
+.dashboard .notificationItem small {color:var(--v-gold);font-size:12px;}
+.dashboard .outline,.dashboard .vaultLink {color:var(--v-gold);}
+.dashboard .primary {color:#17151a;}

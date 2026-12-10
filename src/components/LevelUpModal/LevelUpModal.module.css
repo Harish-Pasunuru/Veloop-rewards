@@ -114,3 +114,356 @@
     transform: none;
   }
 }
+
+/* =========================================
+   PHASE 14.7 — LEGENDARY REWARD TYPOGRAPHY
+========================================= */
+
+.overlay {
+  color: #e9d5ff;
+}
+
+/* Milestone label */
+
+.overlay .eyebrow {
+  color: #c4b5fd;
+  font-weight: 800;
+}
+
+/* Congratulations and Level Up heading */
+
+.overlay .panel h2 {
+  color: #ffe5a1;
+  background: linear-gradient(
+    115deg,
+    #fff7d6 0%,
+    #ffe29a 30%,
+    #e9d5ff 65%,
+    #c4b5fd 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: none;
+}
+
+/* Congratulations message */
+
+.overlay .intro p {
+  color: #d5dbea;
+}
+
+.overlay .intro p:first-of-type {
+  color: #e9d5ff;
+  font-weight: 750;
+}
+
+/* Unlocked rank */
+
+.overlay .rankName,
+.overlay .panel h3,
+.overlay .mini strong {
+  color: #d8b4fe;
+  font-weight: 800;
+}
+
+/* Reward amounts */
+
+.overlay .reward strong {
+  color: #ffe29a;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px #f5c45e35;
+}
+
+.overlay .reward:nth-child(2) strong {
+  color: #86efac;
+  text-shadow: 0 0 16px #34d39935;
+}
+
+.overlay .reward small {
+  color: #d5dbea;
+  font-weight: 600;
+}
+
+/* Reward revealed message */
+
+.overlay .result > small {
+  color: #86efac;
+  font-weight: 750;
+}
+
+/* Level benefits */
+
+.overlay .benefits div {
+  color: #c4b5fd;
+  font-weight: 650;
+}
+
+.overlay .benefits div:nth-child(1) {
+  color: #a5dfff;
+}
+
+.overlay .benefits div:nth-child(2) {
+  color: #d8b4fe;
+}
+
+.overlay .benefits div:nth-child(3) {
+  color: #ffe29a;
+}
+
+/* Demo reward disclaimer */
+
+.overlay .note {
+  color: #cbd5e1;
+}
+
+/* Success and error messages */
+
+.overlay [role="status"] {
+  color: #86efac;
+  font-weight: 650;
+}
+
+.overlay [role="alert"] {
+  color: #fda4af;
+  font-weight: 650;
+}
+
+/* Action typography */
+
+.overlay .button {
+  color: #201403;
+  font-weight: 850;
+}
+
+.overlay .skip {
+  color: #d8b4fe;
+  font-weight: 700;
+}
+
+/* High contrast accessibility */
+
+@media (forced-colors: active) {
+  .overlay .panel h2 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* =========================================
+   VELOOP — PREMIUM LEVEL-UP CELEBRATION
+   Typography upgrade only
+========================================= */
+
+.overlay {
+  color: #e9d5ff;
+}
+
+/* Celebration eyebrow */
+
+.overlay .eyebrow {
+  color: #c4b5fd;
+  font-weight: 850;
+  text-shadow: 0 0 14px #a78bfa55;
+}
+
+/* Congratulations & Level Up titles */
+
+.overlay .panel h2 {
+  color: #ffe5a1;
+
+  background: linear-gradient(
+    110deg,
+    #fff7d6 0%,
+    #ffd76a 25%,
+    #fff0b5 45%,
+    #d8b4fe 75%,
+    #a5dfff 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+/* Congratulations description */
+
+.overlay .intro p {
+  color: #d8b4fe;
+  font-weight: 650;
+}
+
+.overlay .intro p strong {
+  color: #ffe29a;
+  font-weight: 850;
+}
+
+/* Newly unlocked level */
+
+.overlay .rankName,
+.overlay .rank h3 {
+  color: #d8b4fe;
+  font-weight: 850;
+
+  text-shadow:
+    0 0 12px #a78bfa55,
+    0 0 24px #a78bfa25;
+}
+
+.overlay .rank p {
+  color: #a5dfff;
+}
+
+/* Mystery chest heading */
+
+.overlay .full header .eyebrow {
+  color: #c4b5fd;
+}
+
+.overlay .full header h2 {
+  background: linear-gradient(
+    110deg,
+    #e9d5ff,
+    #c084fc,
+    #ffe29a,
+    #fff4d0
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.overlay .full header p {
+  color: #d5dbea;
+}
+
+/* Reward reveal title */
+
+.overlay .result h3 {
+  color: #ffe29a;
+  font-weight: 850;
+  text-shadow: 0 0 16px #f5c45e40;
+}
+
+/* Reward amount — VEs */
+
+.overlay .reward strong {
+  color: #ffda85;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+
+  text-shadow:
+    0 0 10px #f5c45e55,
+    0 0 22px #f5c45e25;
+}
+
+/* Second reward accent */
+
+.overlay .reward:nth-child(2) strong {
+  color: #86efac;
+
+  text-shadow:
+    0 0 10px #34d39955,
+    0 0 22px #34d39925;
+}
+
+/* Reward descriptions */
+
+.overlay .reward small {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.overlay .reward:nth-child(2) small {
+  color: #a7f3d0;
+}
+
+/* Level badge description */
+
+.overlay .mini strong {
+  color: #d8b4fe;
+  font-weight: 800;
+}
+
+/* Reward reveal status */
+
+.overlay .result > small {
+  color: #a7f3d0;
+  font-weight: 750;
+}
+
+/* XP Boost */
+
+.overlay .benefits div:nth-child(1) {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+/* Challenges */
+
+.overlay .benefits div:nth-child(2) {
+  color: #d8b4fe;
+  font-weight: 700;
+}
+
+/* Rewards */
+
+.overlay .benefits div:nth-child(3) {
+  color: #ffe29a;
+  font-weight: 700;
+}
+
+/* Success feedback */
+
+.overlay [role="status"] {
+  color: #86efac;
+  font-weight: 750;
+}
+
+/* Error feedback */
+
+.overlay [role="alert"] {
+  color: #fda4af;
+  font-weight: 700;
+}
+
+/* Claim and continue button text */
+
+.overlay .button {
+  color: #201403;
+  font-weight: 850;
+  letter-spacing: 0.015em;
+}
+
+/* Skip animation button text */
+
+.overlay .skip {
+  color: #d8b4fe;
+  font-weight: 750;
+}
+
+/* Demo reward information */
+
+.overlay .note {
+  color: #bfc9dc;
+  font-weight: 500;
+}
+
+/* High contrast accessibility */
+
+@media (forced-colors: active) {
+  .overlay .panel h2,
+  .overlay .full header h2 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+

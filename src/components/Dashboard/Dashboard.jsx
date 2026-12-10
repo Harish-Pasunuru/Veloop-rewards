@@ -290,12 +290,20 @@ export default function Dashboard({
     return () => clearTimeout(timer);
   }, [arrival]);
   const today = activities.filter(
-    (a) => new Date(a.createdAt).toDateString() === new Date().toDateString(),
+    activity => new Date(activity.createdAt).toDateString() === new Date(now).toDateString()
   );
-  const earned = today.reduce((sum, a) => sum + (Number(a.xp) || 0), 0);
+  const earned = today.reduce((sum, activity) => {
+    const xp = Number(activity.xp);
+    return sum + (Number.isFinite(xp) && xp > 0 ? xp : 0);
+  }, 0);
+  const claimedMissionIds = new Set(today
+    .filter(activity => activity.type === "bonus")
+    .map(activity => activity.missionId ?? MISSIONS.find(m => m.title === activity.title)?.id)
+    .filter(id => MISSIONS.some(m => m.id === id)));
+  const tasksDone = claimedMissionIds.size;
+  const levelsUnlocked = today.filter(a => a.type === "level").length;
   const [hour] = useState(() => new Date().getHours());
   const greeting = hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  const tasksDone = MISSIONS.filter(m => missions.claimed.includes(m.id)).length;
   return (
     <div className={s.dashboard}>
       <header
@@ -465,7 +473,10 @@ export default function Dashboard({
               className={`${s.progressLabel} d-flex align-items-center justify-content-between`}
             >
               <span className={s.signatureJourneyTitle}>
-                <Zap size={15} /> Journey to {next ? next.name : "completion"}
+                <Zap size={15} />
+                {next
+                  ? `Progress to Level ${String(next.level).padStart(2, "0")}`
+                  : "Journey complete"}
               </span>
               <strong className={s.progressPercent} aria-hidden="true">
                 {Math.round(animated.progress)}%
@@ -474,7 +485,7 @@ export default function Dashboard({
             <div
               className={s.signatureMeter}
               role="progressbar"
-              aria-label="Level progress"
+              aria-label={next ? `XP progress towards Level ${next.level}` : "All levels completed"}
               aria-valuenow={Math.round(progress)}
               aria-valuemin={0}
               aria-valuemax={100}
@@ -496,6 +507,11 @@ export default function Dashboard({
               <span>{fmt(current.minXP)} XP</span>
               <span>{next ? `${fmt(next.minXP)} XP` : "Complete"}</span>
             </div>
+            <p className={s.progressExplanation}>
+              {next
+                ? `${fmt(totalXP - current.minXP)} of ${fmt(next.minXP - current.minXP)} XP earned towards Level ${String(next.level).padStart(2, "0")}`
+                : "All level milestones completed"}
+            </p>
           </div>
           <div className={s.heroActions}>
             <button className={s.primary} onClick={onPlay}>
@@ -559,8 +575,8 @@ export default function Dashboard({
                   <LockKeyhole size={18} />
                 </span>
                 <div>
-                  <strong>Unlock Progress</strong>
-                  <small>Journey to your next reward</small>
+                  <strong>Next Reward Progress</strong>
+                  <small>Unlocks at {fmt(next.minXP)} XP</small>
                 </div>
                 <b>{Math.round(progress)}%</b>
               </div>
@@ -625,13 +641,20 @@ export default function Dashboard({
           {[
             ["xp", "XP earned", `+${fmt(earned)} XP`],
             ["tasks", "Tasks claimed", `${tasksDone} / ${MISSIONS.length}`],
-            ["trophy", "Levels unlocked", today.filter(a => a.type === "level").length],
+            ["trophy", "Levels unlocked", levelsUnlocked],
           ].map(([kind, label, value]) => (
-            <div className={s.stat} key={label}>
+            <div className={s.stat} data-tone={kind} key={label}>
               <RewardArt kind={kind} />
               <div>
                 <small>{label}</small>
-                <strong>{value}</strong>
+               <strong
+  key={`${label}-${value}`}
+  className={s.boostValue}
+  aria-live="polite"
+  aria-atomic="true"
+>
+  {value}
+</strong>
               </div>
             </div>
           ))}
@@ -678,7 +701,7 @@ export default function Dashboard({
               const daily = a.title === "Daily Tasks", watch = a.title === "Watch & Earn", refer = a.title === "Refer & Earn", game = a.title === "XP Catcher";
               const active = game || refer || (daily && !dailyDone) || (watch && !watchLocked);
               const label = daily ? dailyDone ? cooldownLabel(dailyUntil, now) : "View missions · up to 65 XP" : watch ? watchLocked ? cooldownLabel(watchUntil, now) : "+15 XP · demo" : refer ? "+50 XP · demo invite" : game ? "Play now" : "Coming soon";
-              return <button type="button" key={a.id} className={s.earnCard} disabled={!active} onClick={daily ? () => setMissionsOpen(true) : watch ? () => { onWatch(); rewardChime({startDelay:0.12}); } : refer ? () => { onRefer(); rewardChime({startDelay:0.12}); } : game ? onPlay : undefined}>
+              return <button type="button" key={a.id} className={s.earnCard} data-tone={daily ? "tasks" : watch ? "watch" : refer ? "referral" : game ? "xp" : "soon"} data-cooldown={(daily && dailyDone) || (watch && watchLocked) ? "true" : undefined} disabled={!active} onClick={daily ? () => setMissionsOpen(true) : watch ? () => { onWatch(); rewardChime({startDelay:0.12}); } : refer ? () => { onRefer(); rewardChime({startDelay:0.12}); } : game ? onPlay : undefined}>
                 <span className={s.earnIcon}><RewardArt kind={a.icon}/></span><strong>{a.title}</strong><small>{label}</small>
                 {daily && claimableRewards.length > 0 ? <span className={s.dailyPending} aria-hidden="true">{claimableRewards.length}</span> : active && <ArrowRight size={16}/>}
               </button>;

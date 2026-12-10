@@ -513,3 +513,317 @@
   .resultPage .victoryCopy { margin: 0; display: grid; justify-items: center; gap: 4px; }
   .resultPage .victoryCopy h2, .resultPage .victoryCopy p { margin: 0; }
 }
+
+/* Phase 13.5.4 — Responsive victory layout only */
+.resultPage {
+  width: 100%;
+  max-width: 490px;
+  padding: 6px 4px 12px;
+  gap: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.resultPage .header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  text-align: center;
+  padding: 8px;
+  margin: 0;
+  border: 1px solid #a78b555c;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #252b3d, #171b2a);
+}
+.resultPage .header h1 { font-size: 22px; line-height: 1.15; margin: 3px 0 0; }
+.resultPage .header small { font-size: 9px; letter-spacing: 1px; }
+.resultPage .victory {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0 auto;
+  padding: 8px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.resultPage .victoryHero {
+  grid-row: auto;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 8px;
+}
+.resultPage .victoryLabel { font-size: 10px; line-height: 1.3; }
+.resultPage .emblemStage {
+  width: min(100%, 210px);
+  height: clamp(100px, 21vh, 165px);
+  height: clamp(100px, 21dvh, 165px);
+  aspect-ratio: auto;
+  margin: 0 auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+.resultPage .victoryHero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.resultPage .halo { width: auto; height: 90%; }
+.resultPage .victoryCopy {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  width: 100%;
+}
+.resultPage .victoryCopy small { font-size: 10px; line-height: 1.3; }
+.resultPage .victoryCopy h2 {
+  font-size: clamp(22px, 5.5vw, 28px);
+  line-height: 1.15;
+  margin: 0;
+}
+.resultPage .victoryCopy p { font-size: 12px; line-height: 1.35; margin: 0; }
+.resultPage .performance { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.resultPage .scoreTile { padding: 9px 12px; gap: 5px; }
+.resultPage .scoreTile strong { font-size: clamp(36px, 7dvh, 50px); line-height: 1; }
+.resultPage .statTiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.resultPage .statTiles > div { min-width: 0; padding: 9px 7px; column-gap: 7px; }
+.resultPage .statTiles strong { font-size: 18px; }
+.resultPage .statTiles small { font-size: 10px; line-height: 1.3; }
+.resultPage .victoryActions { gap: 7px; }
+.resultPage .victoryActions button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.resultPage .note { margin: 0; font-size: 10px; line-height: 1.4; }
+@media (max-height: 650px) {
+  .resultPage .emblemStage { height: 105px; }
+  .resultPage .victoryHero { padding: 8px; gap: 4px; }
+  .resultPage .scoreTile { padding: 7px 10px; }
+  .resultPage .victoryCopy h2 { font-size: 22px; }
+}
+
+/* =========================================
+   PHASE 14.7 — PREMIUM ARCADE TYPOGRAPHY
+   Preserves existing layout and game geometry
+========================================= */
+
+/* XP Catcher heading */
+
+.page .header h1 {
+  color: #a5dfff;
+  font-weight: 850;
+  text-shadow: 0 0 16px #60a5fa30;
+}
+
+.page .header small {
+  color: #c4b5fd;
+}
+
+.startPage .panel h2 {
+  color: #ffe5a1;
+  background: linear-gradient(
+    110deg,
+    #fff4d0,
+    #f5ce70,
+    #d8b4fe
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.startPage .eyebrow {
+  color: #c4b5fd;
+}
+
+.startPage .panel p {
+  color: #d5dbea;
+}
+
+/* Collectible typography */
+
+.startPage .legend > div:nth-child(1) strong {
+  color: #ffda85;
+}
+
+.startPage .legend > div:nth-child(2) strong {
+  color: #c4b5fd;
+}
+
+.startPage .legend > div:nth-child(3) strong {
+  color: #6ee7b7;
+}
+
+.startPage .legend small {
+  color: #d5dbea;
+  font-weight: 600;
+}
+
+/* Live gameplay typography */
+
+.playPage .hud strong {
+  color: #ffe29a;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.playPage .hud small {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.playPage .hud .timerNumber {
+  color: #a5dfff;
+  text-shadow: 0 0 12px #60a5fa40;
+}
+
+.playPage .urgent .timerNumber {
+  color: #ffb4a2;
+  text-shadow: 0 0 14px #fb718550;
+}
+
+.playPage .controls span {
+  color: #c4b5fd;
+}
+
+.playPage .flash {
+  color: #86efac;
+  text-shadow: 0 0 12px #34d39980;
+}
+
+/* =========================================
+   PREMIUM PAUSE TYPOGRAPHY
+========================================= */
+
+.pauseCard .pauseLabel {
+  color: #c4b5fd;
+  font-weight: 800;
+}
+
+.pauseCard h2 {
+  color: #e9d5ff;
+  background: linear-gradient(
+    110deg,
+    #f3e8ff,
+    #c4b5fd,
+    #a5b4fc
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+.pauseCard p {
+  color: #cbd5e1;
+}
+
+.pauseStats small {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.pauseStats strong {
+  color: #ffe29a;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.pauseStats > div:nth-child(2) strong {
+  color: #a5dfff;
+}
+
+.pauseCard button {
+  font-weight: 800;
+}
+
+/* =========================================
+   PREMIUM VICTORY TYPOGRAPHY
+========================================= */
+
+.resultPage .header h1 {
+  color: #e9d5ff;
+}
+
+.resultPage .victoryLabel {
+  color: #ffe29a;
+}
+
+.resultPage .victoryCopy small {
+  color: #c4b5fd;
+  font-weight: 750;
+}
+
+.resultPage .victoryCopy h2 {
+  color: #ffe29a;
+  background: linear-gradient(
+    110deg,
+    #fff5d6,
+    #f5ce70,
+    #e9d5ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resultPage .victoryCopy p {
+  color: #cbd5e1;
+}
+
+.resultPage .scoreTile small {
+  color: #c4b5fd;
+}
+
+.resultPage .scoreTile strong {
+  color: #ffe29a;
+  font-weight: 850;
+  text-shadow: 0 0 22px #f5c45e40;
+}
+
+.resultPage .scoreTile span {
+  color: #cbd5e1;
+}
+
+.resultPage .statTiles strong {
+  color: #ffe5a1;
+  font-weight: 800;
+}
+
+.resultPage .statTiles > div:last-child strong {
+  color: #6ee7b7;
+}
+
+.resultPage .statTiles small {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.resultPage .note {
+  color: #bfc7da;
+}
+
+/* High contrast accessibility */
+
+@media (forced-colors: active) {
+  .startPage .panel h2,
+  .pauseCard h2,
+  .resultPage .victoryCopy h2 {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

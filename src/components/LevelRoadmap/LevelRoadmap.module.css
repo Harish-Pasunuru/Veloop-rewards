@@ -28,3 +28,950 @@
 
 .section{border:1px solid #a8b7dc55;box-shadow:inset 0 1px 0 #d8e4ff22,0 10px 28px #080b153b;}
 .levelCard{box-shadow:inset 0 1px 0 #ffffff20,0 5px 14px #080b1533;}
+
+/* Phase 13: mobile-first milestone explorer */
+.pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin:0 0 12px}
+.pagination button{display:grid;place-items:center;width:32px;height:44px;border:0;background:transparent;color:#aeb8ce;border-radius:10px;cursor:pointer}
+.pagination button span{width:8px;height:8px;border-radius:8px;background:currentColor;transition:width .24s ease,background .24s ease}
+.pagination button[aria-pressed=true]{color:#f5ce7c;background:#e9b64b14}
+.pagination button[aria-pressed=true] span{width:20px}
+.controls button:disabled{opacity:.35;cursor:not-allowed}
+.detail{animation:milestoneReveal .28s ease-out both}
+@keyframes milestoneReveal{from{opacity:.55;translate:0 5px}to{opacity:1;translate:0 0}}
+@media(max-width:768px){
+ .section{width:100%;max-width:100%;min-width:0;overflow:hidden;padding:14px}
+ .roadmap{gap:0;padding:10px 0 12px;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:none}
+ .roadmap::-webkit-scrollbar{display:none}
+ .levelCard{flex:0 0 100%;max-width:100%;min-height:225px;scroll-snap-align:center;scroll-snap-stop:always;padding:16px 12px;gap:7px;border-radius:16px}
+ .levelCard strong{font-size:17px}.levelCard small,.status,.cardReward{font-size:13px;line-height:1.4}
+ .levelCard>span:not(.status):not(.node):not(.cardReward){width:104px!important}
+ .levelCard .node{top:6px}.levelCard.selected{box-shadow:inset 0 0 0 1px #e9b64b88,inset 0 0 32px #a78bfa12}
+ .levelCard:hover{transform:none}.levelCard:active{transform:scale(.985)}
+ .railHeader{font-size:12px;line-height:1.4}.controls button{width:44px;height:44px}
+ .detail{padding:14px;gap:12px}.copy p{font-size:13px}.reward small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.detail{animation:none}.pagination button span{transition:none}.levelCard:active{transform:none}}
+
+/* Phase 13.1 refinement: compact, centered mobile gallery */
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#b9c4da;margin:0 0 12px}.legend span:first-child{color:#93d9b1}.legend span:nth-child(2){color:#ffe1a0}
+.controls button,.pagination button{transition:background .2s,transform .2s,border-color .2s}.controls button:active,.pagination button:active{transform:scale(.92)}
+@media(max-width:768px){
+ .section{padding:12px}.heading p{font-size:13px}.heading h2{margin:4px 0}.journeySummary{padding:9px 11px;margin-top:10px}.railHeader{margin-top:8px}.railHeader>span{max-width:60%;font-size:12px}
+ .roadmap{--card-width:min(76%,220px);gap:10px;padding:8px 0;scroll-padding:0;align-items:stretch;margin-bottom:0}
+ .roadmap::before,.roadmap::after{content:'';flex:0 0 max(0px,calc((100% - var(--card-width))/2 - 10px));pointer-events:none}
+ .levelCard{flex:0 0 var(--card-width);max-width:var(--card-width);min-height:0;padding:10px 8px;gap:3px;scroll-snap-stop:normal;opacity:.78;transition:opacity .25s,border-color .25s,box-shadow .25s,transform .2s}
+ .levelCard.selected{opacity:1;border-color:#e9b64b;box-shadow:inset 0 0 0 1px #e9b64b55,inset 0 0 28px #a78bfa20;background:radial-gradient(ellipse at 50% 40%,#65518b55,transparent 80%),#191d2d}
+ .levelCard.current{border-color:#e9b64b}.current .status{color:#ffe1a0}.levelCard .node{display:none}.levelCard strong{font-size:16px}.levelCard small,.status,.cardReward{font-size:12px}.levelCard>span:not(.status):not(.node):not(.cardReward){width:96px!important}.levelCard .cardReward{min-height:0;padding-top:5px;margin-top:3px}
+ .pagination{gap:0;margin:0 0 3px;flex-wrap:nowrap}.pagination button{flex:1 1 0;min-width:0;max-width:36px;height:40px}.legend{font-size:11px;gap:8px;margin-bottom:9px}
+ .detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px}.detail .copy{min-width:0}.copy h3{font-size:15px;margin:4px 0}.copy p{font-size:12px}.reward{width:auto;min-width:0;max-width:110px;border:0;padding:0;text-align:right;align-self:center}.reward strong{font-size:14px;overflow-wrap:anywhere}.reward small{font-size:11px;justify-content:flex-end}.reward span{font-size:10px}
+}
+@media(max-width:360px){.detail{grid-template-columns:1fr}.reward{max-width:none;text-align:left;border-top:1px solid #ffffff14;padding-top:8px}.reward small{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.controls button,.pagination button,.levelCard{transition:none}.controls button:active,.pagination button:active,.levelCard:active{transform:none}}
+
+/* Phase 13.1 V3: readable mobile collection and native tap feedback */
+.section{font-family:Inter,system-ui,"Segoe UI",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.section button{font-family:inherit;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+.section .levelCard{color:#f7f5ef;opacity:1;outline-offset:2px}
+.section .levelCard:focus-visible,.section button:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.section .levelCard:active{background:radial-gradient(ellipse at 50% 40%,#65518b40,transparent 80%),#191d2d;border-color:#f5c65f;transform:scale(.98)}
+.section .heading h2{font-size:24px;line-height:1.2;font-weight:750}
+.section .heading p,.section .copy p,.section .journeySummary{font-size:14px;color:#c6cede;line-height:1.5}
+.section .eyebrow{font-size:11px;letter-spacing:.09em}
+.section .levelCard strong{font-size:16px;font-weight:750;line-height:1.3}
+.section .levelCard small,.section .cardReward,.section .status{font-size:13px;line-height:1.4}
+.section .legend,.section .railHeader,.section .reward small{font-size:13px}
+.section .copy h3{font-size:17px;line-height:1.3}.section .reward strong{font-size:16px}
+.overview .roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px;margin:14px 0;overflow:visible;scroll-snap-type:none}
+.overview .roadmap::before,.overview .roadmap::after{display:none}
+.overview .levelCard{width:100%;max-width:none;min-height:0;min-width:0;padding:10px 5px;gap:4px;scroll-snap-align:none}
+.overview .levelCard .node{display:none}.overview .levelCard .cardReward{min-height:0;margin-top:auto;padding-top:5px;overflow-wrap:anywhere}
+.overview .levelCard.current{border-color:#f5c65f;background:radial-gradient(ellipse at center,#65518b55,transparent 80%),#191d2d}
+.overview .levelCard.selected{box-shadow:inset 0 0 0 1px #e9b64b88,0 0 12px #e9b64b18;border-color:#e9b64b}
+.overview .completed .status{color:#9de4ba}.overview .current .status{color:#ffe1a0}
+@media(max-width:768px){.overview .roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview .levelCard>span:not(.status):not(.node):not(.cardReward){width:76px!important}.overview .levelCard{padding:8px 4px}.overview .levelCard strong{font-size:15px}.overview .levelCard small,.overview .status,.overview .cardReward{font-size:12px}.section .detail{grid-template-columns:minmax(0,1fr);gap:8px}.section .reward{max-width:none;text-align:left;border-top:1px solid #ffffff14;padding-top:8px}.section .reward small{justify-content:flex-start}}
+@media(hover:none){.section .levelCard:hover{transform:none}.section .levelCard:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.section .levelCard:active{transform:none}.section .levelCard{transition:none}}
+/* ============================================
+   PHASE 13.1 V4
+   PREMIUM FULL-WIDTH MOBILE LEVEL CAROUSEL
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Full-width carousel */
+  .section:not(.overview) .roadmap {
+    --card-width: 100%;
+
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    gap: 0;
+    padding: 8px 0;
+    margin: 8px 0 4px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .section:not(.overview) .roadmap::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Remove previous carousel spacers */
+  .section:not(.overview) .roadmap::before,
+  .section:not(.overview) .roadmap::after {
+    display: none;
+    content: none;
+  }
+
+  /* One complete card at a time */
+  .section:not(.overview) .levelCard {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 290px;
+
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    padding: 16px 12px;
+    gap: 8px;
+
+    border-radius: 19px;
+    opacity: 1;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease,
+      transform .2s ease;
+  }
+
+  /* Larger premium achievement badge */
+  .section:not(.overview)
+  .levelCard > span:not(.status):not(.node):not(.cardReward) {
+    width: clamp(140px, 42vw, 170px) !important;
+    height: auto !important;
+    max-width: 100%;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    margin: 4px auto;
+
+    transition:
+      transform .35s ease,
+      filter .35s ease;
+  }
+
+  /* Selected badge glow */
+  .section:not(.overview)
+  .levelCard.selected > span:not(.status):not(.node):not(.cardReward) {
+    filter: drop-shadow(0 0 12px #b48aff35);
+  }
+
+  /* Selected card */
+  .section:not(.overview) .levelCard.selected {
+    border-color: #e9b64b;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 38%,
+        #65518b55,
+        transparent 75%
+      ),
+      #191d2d;
+
+    box-shadow:
+      inset 0 0 0 1px #e9b64b55,
+      inset 0 0 35px #a78bfa18;
+  }
+
+  /* Readable level name */
+  .section:not(.overview) .levelCard strong {
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -.3px;
+  }
+
+  /* XP requirement */
+  .section:not(.overview) .levelCard small {
+    font-size: 14px;
+    color: #c6cede;
+    line-height: 1.5;
+  }
+
+  /* Level status */
+  .section:not(.overview) .status {
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 20px;
+  }
+
+  /* Reward information */
+  .section:not(.overview) .levelCard .cardReward {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #ffe1a0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Smooth touch feedback */
+  .section:not(.overview) .levelCard:active {
+    transform: scale(.985);
+    border-color: #ffe1a0;
+  }
+
+  /* Carousel navigation */
+  .section:not(.overview) .controls button {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+
+    transition:
+      transform .2s ease,
+      background .2s ease,
+      border-color .2s ease;
+  }
+
+  .section:not(.overview) .controls button:active {
+    transform: scale(.92);
+    background: #e9b64b20;
+    border-color: #e9b64b;
+  }
+
+  /* Pagination */
+  .section:not(.overview) .pagination {
+    margin: 2px 0 8px;
+    gap: 0;
+  }
+
+  .section:not(.overview) .pagination button {
+    height: 44px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Readable legend */
+  .section:not(.overview) .legend {
+    font-size: 12px;
+    line-height: 1.5;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 360px) {
+
+  .section:not(.overview) .levelCard {
+    min-height: 270px;
+    padding: 13px 10px;
+    gap: 6px;
+  }
+
+  .section:not(.overview)
+  .levelCard > span:not(.status):not(.node):not(.cardReward) {
+    width: 140px !important;
+  }
+
+  .section:not(.overview) .levelCard strong {
+    font-size: 18px;
+  }
+
+  .section:not(.overview) .legend {
+    font-size: 11px;
+    gap: 7px;
+  }
+}
+
+/* Desktop hover interaction */
+@media (hover: hover) and (pointer: fine) {
+
+  .section:not(.overview)
+  .levelCard:hover > span:not(.status):not(.node):not(.cardReward) {
+    transform: scale(1.04);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .section:not(.overview) .roadmap {
+    scroll-behavior: auto;
+  }
+
+  .section:not(.overview) .levelCard,
+  .section:not(.overview) .levelCard > span,
+  .section:not(.overview) .controls button {
+    transition: none;
+    animation: none;
+  }
+
+  .section:not(.overview) .levelCard:active {
+    transform: none;
+  }
+}
+/* =========================================
+   PHASE 13.1 V5 — COMPACT PREMIUM CAROUSEL
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .section:not(.overview) .levelCard {
+    min-height: 0;
+    height: auto;
+    padding: 12px 10px;
+    gap: 4px;
+    border-radius: 16px;
+    justify-content: flex-start;
+  }
+
+  /* Large badge with less surrounding space */
+  .section:not(.overview)
+  .levelCard > span:not(.status):not(.node):not(.cardReward) {
+    width: clamp(140px, 42vw, 165px) !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin: 0 auto !important;
+    flex-shrink: 0;
+  }
+
+  /* Level status */
+  .section:not(.overview) .status {
+    font-size: 13px;
+    min-height: 18px;
+    margin: 0;
+  }
+
+  /* Level name */
+  .section:not(.overview) .levelCard strong {
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  /* XP requirement */
+  .section:not(.overview) .levelCard small {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Compact reward section */
+  .section:not(.overview) .levelCard .cardReward {
+    min-height: 0;
+    margin-top: 4px;
+    padding-top: 7px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* Reduce unnecessary carousel spacing */
+  .section:not(.overview) .roadmap {
+    padding: 5px 0;
+    margin: 5px 0 0;
+  }
+
+  .section:not(.overview) .pagination {
+    margin: 0 0 3px;
+  }
+
+  .section:not(.overview) .pagination button {
+    height: 44px;
+  }
+
+  .section:not(.overview) .legend {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .section:not(.overview) .railHeader {
+    margin-top: 8px;
+    margin-bottom: 3px;
+  }
+}
+
+/* =========================================
+   PHASE 13.1 V6
+   ADAPTIVE HORIZONTAL LEVEL CARD
+   ========================================= */
+
+@media (min-width: 480px) and (max-width: 768px) {
+
+  .section:not(.overview) .levelCard {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1fr);
+
+    grid-template-rows: repeat(4, auto);
+
+    align-content: center;
+    align-items: center;
+
+    column-gap: 20px;
+    row-gap: 6px;
+
+    min-height: 0;
+    height: auto;
+
+    padding: 16px 20px;
+    text-align: right;
+  }
+
+  /* Badge — extreme left */
+  .section:not(.overview)
+  .levelCard > span:not(.status):not(.node):not(.cardReward) {
+
+    grid-column: 1;
+    grid-row: 1 / 5;
+
+    justify-self: start;
+    align-self: center;
+
+    width: clamp(120px, 24vw, 165px) !important;
+    height: auto !important;
+
+    aspect-ratio: 1;
+    margin: 0 !important;
+  }
+
+  /* Status — extreme right */
+  .section:not(.overview) .levelCard .status {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-self: end;
+    justify-content: flex-end;
+
+    text-align: right;
+    font-size: 13px;
+    margin: 0;
+  }
+
+  /* Level name */
+  .section:not(.overview) .levelCard > strong {
+    grid-column: 2;
+    grid-row: 2;
+
+    justify-self: end;
+    text-align: right;
+
+    font-size: clamp(20px, 3.5vw, 26px);
+    line-height: 1.2;
+
+    margin: 0;
+  }
+
+  /* Required XP */
+  .section:not(.overview) .levelCard > small {
+    grid-column: 2;
+    grid-row: 3;
+
+    justify-self: end;
+    text-align: right;
+
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* Level reward */
+  .section:not(.overview) .levelCard .cardReward {
+    grid-column: 2;
+    grid-row: 4;
+
+    display: block;
+
+    justify-self: end;
+    text-align: right;
+
+    width: fit-content;
+    max-width: 100%;
+
+    min-height: 0;
+    margin-top: 3px;
+    padding-top: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-top: 1px solid #ffffff18;
+    color: #ffe1a0;
+
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep carousel compact */
+  .section:not(.overview) .roadmap {
+    align-items: stretch;
+    padding: 5px 0;
+    margin-bottom: 0;
+  }
+}
+
+/* =========================================
+   PHASE 14.4 — PREMIUM LEVEL STATES
+   ========================================= */
+
+/* Completed levels */
+.section .levelCard.completed {
+  border-color: #65cba270;
+  background:
+    radial-gradient(
+      ellipse at 30% 45%,
+      #65cba218,
+      transparent 75%
+    ),
+    #171f29;
+}
+
+.section .completed .status {
+  color: #93e5b7;
+}
+
+/* Current level */
+.section .levelCard.current {
+  border-color: #f5c65f;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 45%,
+      #e9b64b20,
+      transparent 75%
+    ),
+    #222437;
+
+  box-shadow:
+    inset 0 0 0 1px #f5c65f40,
+    0 0 15px #e9b64b15;
+}
+
+.section .current .status {
+  color: #ffe1a0;
+  font-weight: 750;
+}
+
+/* Next milestone */
+.section .levelCard.next {
+  border-color: #83b5ff85;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 45%,
+      #83b5ff18,
+      transparent 75%
+    ),
+    #192333;
+}
+
+.section .next .status {
+  color: #a8caff;
+}
+
+/* Locked milestones */
+.section .levelCard.locked {
+  border-color: #8490a52b;
+  background: #181c29;
+}
+
+.section .locked .status {
+  color: #a7afc2;
+}
+
+.section .locked .cardReward {
+  color: #b4bacb;
+}
+
+/* Selected card — separate from current level */
+.section .levelCard.selected {
+  outline: 2px solid #d5c3ff;
+  outline-offset: -4px;
+}
+
+/* Consistent status typography */
+.section .levelCard .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.section .status svg {
+  flex-shrink: 0;
+}
+
+/* Current level breathing glow */
+@keyframes currentMilestoneGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 0 0 1px #f5c65f30,
+      0 0 8px #e9b64b12;
+  }
+
+  50% {
+    box-shadow:
+      inset 0 0 0 1px #f5c65f60,
+      0 0 20px #e9b64b28;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .section .levelCard.current {
+    animation: currentMilestoneGlow 3s ease-in-out infinite;
+  }
+
+  .section .levelCard {
+    transition:
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease,
+      transform .2s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .section .levelCard.current {
+    animation: none;
+  }
+}
+
+/* =========================================
+   PHASE 14.4.1 — PREMIUM LEVEL LEGEND
+   ========================================= */
+
+.section .legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 4px 0 12px;
+  padding: 8px 0;
+}
+
+.section .legend > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.section .legend svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke-width: 2;
+}
+
+/* Completed */
+.section .legend .legendCompleted {
+  color: #93e5b7;
+}
+
+/* Current */
+.section .legend .legendCurrent {
+  color: #ffe1a0;
+}
+
+/* Next goal */
+.section .legend .legendNext {
+  color: #a8caff;
+}
+
+/* Locked */
+.section .legend .legendLocked {
+  color: #a7afc2;
+}
+
+/* Compact mobile legend */
+@media (max-width: 480px) {
+  .section .legend {
+    gap: 8px 10px;
+    padding: 6px 0;
+  }
+
+  .section .legend > span {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .section .legend svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 360px) {
+  .section .legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+/* Compact carousel without navigation header */
+
+.section:not(.overview) .roadmap {
+  margin-top: 12px;
+}
+
+/* =========================================
+   PHASE 14.6.2
+   PREMIUM MILESTONE INTERACTIONS
+   ========================================= */
+
+/* Smooth card transitions */
+.section .levelCard {
+  cursor: pointer;
+
+  transition:
+    transform .25s cubic-bezier(.2,.8,.2,1),
+    background .3s ease,
+    border-color .25s ease,
+    box-shadow .3s ease,
+    outline-color .25s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth badge movement */
+.section .levelCard >
+span:not(.status):not(.node):not(.cardReward) {
+  transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    filter .3s ease;
+}
+
+/* Desktop hover effects */
+@media (hover: hover) and (pointer: fine) {
+
+  .section .levelCard:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+  }
+
+  .section .levelCard:hover >
+  span:not(.status):not(.node):not(.cardReward) {
+    transform: scale(1.05);
+  }
+
+  .section .pagination button:hover {
+    background: #e9b64b18;
+  }
+}
+
+/* Mobile and desktop tap feedback */
+.section .levelCard:active {
+  transform: scale(.975);
+  transition-duration: .12s;
+}
+
+.section .levelCard:active >
+span:not(.status):not(.node):not(.cardReward) {
+  transform: scale(.96);
+}
+
+/* Selected milestone feedback */
+.section .levelCard.selected {
+  outline: 2px solid #d5c3ff;
+  outline-offset: -4px;
+}
+
+/* Animate the newly selected badge */
+.section .levelCard.selected >
+span:not(.status):not(.node):not(.cardReward) {
+  animation: milestoneBadgeSelect .4s ease-out;
+}
+
+@keyframes milestoneBadgeSelect {
+  0% {
+    scale: .96;
+  }
+
+  55% {
+    scale: 1.035;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/* Smooth pagination feedback */
+.section .pagination button {
+  transition:
+    background .25s ease,
+    transform .2s ease;
+}
+
+.section .pagination button span {
+  transition:
+    width .3s cubic-bezier(.2,.8,.2,1),
+    background .25s ease,
+    box-shadow .25s ease;
+}
+
+.section .pagination button[aria-pressed="true"] span {
+  width: 20px;
+  background: #f5c65f;
+  box-shadow: 0 0 9px #e9b64b55;
+}
+
+.section .pagination button:active {
+  transform: scale(.85);
+}
+
+/* Smooth milestone information reveal */
+.section .detail {
+  animation:
+    premiumMilestoneReveal .32s
+    cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes premiumMilestoneReveal {
+  from {
+    opacity: .55;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keyboard navigation feedback */
+.section .levelCard:focus-visible,
+.section .pagination button:focus-visible {
+  outline: 2px solid #ffe1a0;
+  outline-offset: -3px;
+}
+
+/* Mobile carousel */
+@media (max-width: 768px) {
+
+  .section:not(.overview) .roadmap {
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .section:not(.overview) .levelCard:hover:not(:active) {
+    transform: none;
+  }
+
+  .section:not(.overview) .levelCard:active {
+    transform: scale(.985);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .section:not(.overview) .roadmap {
+    scroll-behavior: auto;
+  }
+
+  .section .levelCard,
+  .section .levelCard > span,
+  .section .pagination button,
+  .section .pagination button span,
+  .section .detail {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    scale: 1 !important;
+  }
+}
+
+
+/* PHASE 14.7.2 — Signature typography only */
+.section {
+  --lr-gold: #ffe29a;
+  --lr-silver: #cbd5e1;
+  --lr-green: #6ee7b7;
+  --lr-blue: #7dd3fc;
+  --lr-muted: #aeb8cc;
+  --lr-orange: #fdba74;
+  --lr-accent: #c4b5fd;
+}
+.section:has(.levelCard.selected[data-level="1"]) { --lr-accent: #fdba74; }
+.section:has(.levelCard.selected[data-level="2"]) { --lr-accent: #7dd3fc; }
+.section:has(.levelCard.selected[data-level="3"]) { --lr-accent: #6ee7b7; }
+.section:has(.levelCard.selected[data-level="4"]) { --lr-accent: #93c5fd; }
+.section:has(.levelCard.selected[data-level="5"]) { --lr-accent: #fde68a; }
+.section:has(.levelCard.selected[data-level="6"]) { --lr-accent: #c4b5fd; }
+.section:has(.levelCard.selected[data-level="7"]) { --lr-accent: #fda4af; }
+.section:has(.levelCard.selected[data-level="8"]) { --lr-accent: #ffe29a; }
+.section .heading .eyebrow { color: #c4b5fd; }
+.section .heading h2 {
+  color: var(--lr-gold);
+  font-weight: 800;
+  background-image: linear-gradient(100deg,#c4b5fd,#93c5fd 45%,#ffe29a 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+.section .heading p { color: var(--lr-silver); }
+.section .journeySummary > span { color: var(--lr-blue); font-weight: 600; }
+.section .journeySummary > strong { color: var(--lr-gold); font-variant-numeric: tabular-nums; }
+.section .levelCard[data-level="1"] > strong { color: #fdba74; }
+.section .levelCard[data-level="2"] > strong { color: #7dd3fc; }
+.section .levelCard[data-level="3"] > strong { color: #6ee7b7; }
+.section .levelCard[data-level="4"] > strong { color: #93c5fd; }
+.section .levelCard[data-level="5"] > strong { color: #fde68a; }
+.section .levelCard[data-level="6"] > strong { color: #c4b5fd; }
+.section .levelCard[data-level="7"] > strong { color: #fda4af; }
+.section .levelCard[data-level="8"] > strong { color: #ffe29a; }
+.section .levelCard > strong { font-weight: 800; }
+.section .levelCard > small { color: var(--lr-silver); font-variant-numeric: tabular-nums; }
+.section .levelCard .cardReward { color: var(--lr-gold); font-weight: 600; }
+.section .levelCard.locked .cardReward { color: var(--lr-muted); }
+.section .levelCard.completed .status, .section .legend .legendCompleted { color: var(--lr-green); }
+.section .levelCard.current .status, .section .legend .legendCurrent { color: var(--lr-gold); }
+.section .levelCard.next .status, .section .legend .legendNext { color: var(--lr-blue); }
+.section .levelCard.locked .status, .section .legend .legendLocked { color: var(--lr-muted); }
+.section .copy h3 { color: var(--lr-accent); font-weight: 800; }
+.section .copy .eyebrow { color: var(--lr-gold); }
+.section .copy p { color: var(--lr-silver); }
+.section .reward > span { color: var(--lr-blue); font-weight: 650; }
+.section .reward > strong { color: var(--lr-gold); font-weight: 800; }
+.section .reward > small { color: var(--lr-silver); }
+.section:has(.levelCard.selected.completed) .copy .eyebrow,
+.section:has(.levelCard.selected.completed) .copy p,
+.section:has(.levelCard.selected.current) .copy p,
+.section:has(.levelCard.selected.completed) .reward > small,
+.section:has(.levelCard.selected.current) .reward > small { color: var(--lr-green); }
+.section:has(.levelCard.selected.next) .copy .eyebrow { color: var(--lr-blue); }
+.section:has(.levelCard.selected.locked) .copy .eyebrow { color: var(--lr-muted); }
+.section:has(.levelCard.selected.next) .copy p,
+.section:has(.levelCard.selected.locked) .copy p { color: var(--lr-orange); }
+@media (forced-colors: active) {
+  .section .heading h2 { background: none; -webkit-text-fill-color: currentColor; }
+}

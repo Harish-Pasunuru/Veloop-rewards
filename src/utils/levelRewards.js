@@ -22,9 +22,15 @@ export function isLevelRewardClaimed(levelNumber) {
 }
 
 export function claimLevelReward(level) {
-  if (!level || !Number.isInteger(level.level)) {
-    return false;
-  }
+ if (
+  !level ||
+  !Number.isInteger(level.level) ||
+  level.level < 1 ||
+  typeof level.reward !== "string" ||
+  !level.reward.trim()
+) {
+  return false;
+}
 
   const rewards = getClaimedRewards();
   const id = String(level.level);

@@ -18,3 +18,287 @@
 
 .dialog{border:1px solid #c9b2ec88;box-shadow:inset 0 1px 0 #fff2,0 24px 90px #0009;}
 .mission{border-color:#a8b7dc40;box-shadow:inset 0 1px 0 #fff1;}
+
+/* ============================================
+   PHASE 14.7.3
+   DAILY MISSIONS — SIGNATURE TYPOGRAPHY
+   ============================================ */
+
+.dialog {
+  --mission-gold: #ffe29a;
+  --mission-white: #f8fafc;
+  --mission-silver: #cbd5e1;
+  --mission-purple: #c4b5fd;
+  --mission-green: #6ee7b7;
+  --mission-blue: #7dd3fc;
+  --mission-orange: #fdba74;
+  --mission-error: #fda4af;
+}
+
+
+/* ============================================
+   PREMIUM POPUP HEADING
+   ============================================ */
+
+.dialog .label {
+  color: var(--mission-purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.dialog .heading h2 {
+  color: var(--mission-gold);
+
+  background: linear-gradient(
+    100deg,
+    #c4b5fd 0%,
+    #93c5fd 40%,
+    #ffe29a 85%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 850;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.dialog .heading p {
+  color: var(--mission-silver);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+
+/* ============================================
+   MISSION CLAIM COUNTER
+   ============================================ */
+
+.dialog .count {
+  color: var(--mission-green);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .25px;
+}
+
+
+/* ============================================
+   INDIVIDUAL MISSION SIGNATURE COLORS
+   ============================================ */
+
+/* Daily check-in — Emerald */
+
+.dialog .mission:nth-child(1) {
+  --mission-accent: #6ee7b7;
+}
+
+/* First challenge — Crystal Blue */
+
+.dialog .mission:nth-child(2) {
+  --mission-accent: #7dd3fc;
+}
+
+/* Score master — Royal Lavender */
+
+.dialog .mission:nth-child(3) {
+  --mission-accent: #c4b5fd;
+}
+
+/* Explore levels — Sunset Orange */
+
+.dialog .mission:nth-child(4) {
+  --mission-accent: #fdba74;
+}
+
+
+/* ============================================
+   MISSION TITLES AND ICONS
+   ============================================ */
+
+.dialog .mission h3 {
+  color: var(--mission-accent, #f8fafc);
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: .1px;
+}
+
+.dialog .mission .missionTop > svg {
+  color: var(--mission-accent, #ffe29a);
+
+  filter: drop-shadow(
+    0 0 6px color-mix(
+      in srgb,
+      var(--mission-accent, #ffe29a) 30%,
+      transparent
+    )
+  );
+}
+
+
+/* ============================================
+   PREMIUM XP REWARD TYPOGRAPHY
+   ============================================ */
+
+.dialog .missionTop strong {
+  color: var(--mission-gold);
+
+  background: linear-gradient(
+    110deg,
+    #fff1c2,
+    #ffd36c,
+    #f5b942
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  font-size: 17px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.3px;
+}
+
+
+/* ============================================
+   MISSION DESCRIPTION
+   ============================================ */
+
+.dialog .mission p {
+  color: var(--mission-silver);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+
+/* ============================================
+   COMPLETION STATUS
+   ============================================ */
+
+/* Incomplete mission */
+
+.dialog .mission small {
+  color: var(--mission-orange);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Completed or ready-to-claim mission */
+
+.dialog .mission:has(
+  .progress > div[style*="100%"]
+) small {
+  color: var(--mission-green);
+}
+
+/* Already claimed mission */
+
+.dialog .mission:has(button:disabled) small {
+  color: var(--mission-green);
+}
+
+
+/* ============================================
+   BUTTON TYPOGRAPHY
+   ============================================ */
+
+.dialog .mission button:not(:disabled) {
+  color: #20190e;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .15px;
+}
+
+.dialog .mission button:disabled {
+  color: var(--mission-green);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.dialog .close {
+  color: var(--mission-purple);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dialog .close:hover {
+    color: var(--mission-gold);
+  }
+}
+
+
+/* ============================================
+   REWARD AND ERROR MESSAGES
+   ============================================ */
+
+.dialog .claimReveal {
+  color: var(--mission-gold);
+  font-weight: 750;
+}
+
+.dialog [role="alert"] {
+  color: var(--mission-error);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+
+/* ============================================
+   MOBILE TYPOGRAPHY
+   ============================================ */
+
+@media (max-width: 480px) {
+
+  .dialog .heading h2 {
+    font-size: 22px;
+  }
+
+  .dialog .label {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .dialog .mission h3 {
+    font-size: 15px;
+  }
+
+  .dialog .missionTop strong {
+    font-size: 16px;
+  }
+
+  .dialog .mission p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .dialog .mission small {
+    font-size: 12px;
+  }
+
+  .dialog .mission button {
+    font-size: 13px;
+  }
+}
+
+
+/* High contrast accessibility */
+
+@media (forced-colors: active) {
+
+  .dialog .heading h2,
+  .dialog .missionTop strong {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+  }
+}
