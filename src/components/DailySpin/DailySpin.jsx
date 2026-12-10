@@ -131,8 +131,14 @@ export default function DailySpin({
 
     stopSound();
 
+    // Audio diagnostics
+    const soundEnabled = isSoundEnabled();
+
+    console.log("Sound enabled:", soundEnabled);
+    console.log("Reduced motion:", reduced);
+
     // Respect shared sound preference
-    if (isSoundEnabled() && !reduced) {
+    if (soundEnabled && !reduced) {
       soundStop.current = playSpinSound() ?? null;
     }
 

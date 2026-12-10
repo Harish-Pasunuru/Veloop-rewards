@@ -1,21 +1,45 @@
+
 export function playSpinSound() {
   const AudioContext =
     window.AudioContext || window.webkitAudioContext;
 
-  if (!AudioContext) return;
+  if (!AudioContext) {
+    console.warn("Web Audio API is not supported.");
+    return;
+  }
 
   try {
     const ctx = new AudioContext();
+
+    console.log("Audio context:", ctx.state);
+
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
 
+    let stopped = false;
+
+    function cleanup() {
+      if (stopped) return;
+
+      stopped = true;
+
+      oscillator.disconnect();
+      gain.disconnect();
+
+      if (ctx.state !== "closed") {
+        ctx.close().catch(error => {
+          console.error("Audio cleanup error:", error);
+        });
+      }
+    }
+
     oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(
-      180,
+    oscillator.frequency.value = 180;
+
+    gain.gain.setValueAtTime(
+      0,
       ctx.currentTime
     );
-
-    gain.gain.setValueAtTime(0, ctx.currentTime);
 
     gain.gain.linearRampToValueAtTime(
       0.025,
@@ -30,15 +54,15 @@ export function playSpinSound() {
     oscillator.connect(gain);
     gain.connect(ctx.destination);
 
+    oscillator.onended = cleanup;
+
     oscillator.start();
     oscillator.stop(ctx.currentTime + 2.5);
 
-    oscillator.onended = () => ctx.close();
+    return cleanup;
 
-    return () => {
-      if (ctx.state !== "closed") ctx.close();
-    };
-  } catch {
-    // Audio unavailable.
+  } catch (error) {
+    console.error("Audio error:", error);
+    return undefined;
   }
 }

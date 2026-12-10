@@ -412,3 +412,17 @@
     animation: none;
   }
 }
+.soundSetting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  font-size: 12px;
+  color: #ffe6a1;
+  cursor: pointer;
+}
+
+.soundSetting input {
+  accent-color: #f5c45e;
+  cursor: pointer;
+}

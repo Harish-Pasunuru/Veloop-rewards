@@ -105,6 +105,26 @@ export default function Dashboard({
     onNotificationsSeen(pendingRewards.map((m) => m.id));
     setNotificationsOpen(true);
   }
+  function openDailySpin() {
+    setNotificationsOpen(false);
+
+    const section = document.getElementById(
+      "daily-spin-section"
+    );
+
+    if (!section) return;
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    section.focus({ preventScroll: true });
+
+    section.scrollIntoView({
+      behavior: reduced ? "instant" : "smooth",
+      block: "center"
+    });
+  }
   const [held, setHeld] = useState(() =>
     gameTransfer
       ? { xp: gameTransfer.xp, progress: gameTransfer.progress }
@@ -361,8 +381,11 @@ export default function Dashboard({
               >
                 <div className={s.notificationHeading}>
                   <strong>Notifications</strong>
-                  <small>{visibleNotifications.length} notifications</small>
+                  <small>
+                    {visibleNotifications.length} notifications
+                  </small>
                 </div>
+                
                 {!spinClaimed && (
                   <button
                     type="button"
@@ -407,10 +430,12 @@ export default function Dashboard({
                     </button>
                   ))
                 ) : (
-                  <p className={s.notificationEmpty}>
-                    You're all caught up. New reward notifications will appear
-                    here.
-                  </p>
+                  spinClaimed ? (
+                    <p className={s.notificationEmpty}>
+                      You're all caught up.
+                      New reward notifications will appear here.
+                    </p>
+                  ) : null
                 )}
               </section>
             )}
