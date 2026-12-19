@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title">
+<title id="title">VELOOP Rewards — XP Catcher challenge. Score 80 points in 20 seconds to earn 30 demo XP.</title>
+<defs>
+<radialGradient id="sky" cx="82%" cy="50%" r="68%"><stop stop-color="#44405e"/><stop offset=".7" stop-color="#1d2035"/><stop offset="1" stop-color="#161827"/></radialGradient>
+<linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff7cf"/><stop offset=".39" stop-color="#ffc457"/><stop offset=".55" stop-color="#ffe7a0"/><stop offset="1" stop-color="#f09c38"/></linearGradient>
+<pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#a4a3dd" opacity=".23"/></pattern>
+<style>
+text{font-family:Arial,sans-serif;fill:#f8f8ff;font-weight:bold}
+.label{font-size:19px;letter-spacing:3px;fill:#cacbe4}
+.number{font-size:37px}
+@media (prefers-reduced-motion:no-preference){
+.spin{transform-origin:962px 170px;animation:turn 24s linear infinite}
+.spark{animation:pulse 3s ease-in-out infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.3}}
+}
+</style>
+</defs>
+<rect width="1200" height="340" rx="25" fill="url(#sky)"/>
+<path d="M730 0H1174Q1200 0 1200 26V314Q1200 340 1174 340H610Z" fill="url(#dots)"/>
+<g transform="translate(53 47)">
+<path fill="url(#gold)" d="M0 0h10l12 24L36 0h10L27 34H17ZM19 0h9l-5 10Z"/>
+<text x="65" y="25" class="label" style="fill:#ffda83">FRONTEND INTERNSHIP</text>
+<text y="123" font-size="78" letter-spacing="-3">VELOOP <tspan style="fill:url(#gold)">Rewards</tspan></text>
+<path d="M0 158H618M184 187v64M378 187v64" stroke="#555773"/>
+<text y="210" class="number">20 sec</text><text y="247" class="label">TIMER</text>
+<text x="222" y="210" class="number">80 pts</text><text x="222" y="247" class="label">TARGET</text>
+<text x="422" y="210" class="number" style="fill:#ffda83">+30 XP</text><text x="422" y="247" class="label">DEMO REWARD</text>
+</g>
+<g fill="none" stroke="#9c9fca"><circle cx="962" cy="170" r="192" opacity=".23"/><circle cx="962" cy="170" r="145" stroke-dasharray="2 9.39" stroke-width="8" opacity=".65"/>
+<g class="spin" stroke="#ffda83"><circle cx="962" cy="170" r="145" stroke-width="9" stroke-dasharray="173 738" stroke-linecap="round"/><circle cx="817" cy="170" r="6" fill="#ffda83"/></g>
+<circle cx="962" cy="170" r="118" stroke="#ffda83" opacity=".45"/></g>
+<path fill="#94612a" d="M962 64l92 53v114l-92 53-92-53V117Z"/>
+<path fill="url(#gold)" d="M962 64l92 53v106l-92 53-92-53V117Z"/>
+<path fill="#201e35" stroke="#8f5820" stroke-width="3" d="M962 81l77 45v88l-77 45-77-45v-88Z"/>
+<text x="959" y="194" text-anchor="middle" font-size="69" font-style="italic" style="fill:url(#gold)">XP</text>
+<path class="spark" fill="#fff1b6" d="M1087 40l5 15 15 5-15 5-5 15-5-15-15-5 15-5ZM831 245l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>
+</svg>
